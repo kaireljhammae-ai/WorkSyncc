@@ -1,0 +1,369 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose Your Role | WorkSync</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+            radial-gradient(circle at 15% 20%, rgba(118, 93, 114, 0.18), transparent 35%),
+            radial-gradient(circle at 85% 80%, rgba(150, 100, 145, 0.14), transparent 35%),
+            linear-gradient(120deg, #1c102e, #29183e 65%, #382047);
+            font-family: 'Segoe UI', sans-serif;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 18px;
+            }
+            .role-wrapper {
+                width: 100%;
+                max-width: 1000px;
+            }
+
+            .top-label {
+                color: #C9B7C5;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+            }
+
+            .main-title {
+                font-size: clamp(30px, 5vw, 43px);
+                font-weight: 750;
+                margin-top: 13px;
+                margin-bottom: 12px;
+            }
+
+            .subtitle {
+                color: #B8B6C0;
+                font-size: 15px;
+                line-height: 1.7;
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+            .role-card {
+                height: 100%;
+                min-height: 390px;
+                background: #F0EDF0;
+                color: #292832;
+                border-radius: 22px;
+                padding: 32px;
+                border: 1px solid rgba(255,255,255,0.2);
+                display: flex;
+                flex-direction: column;
+                transition: 0.25s ease;
+            }
+
+                .role-card.manager {
+                    background: #E9E8ED;
+                }
+
+                .role-card:hover {
+                    transform: translateY(-6px);
+                    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+                }
+
+            .illustration-box {
+                width: 145px;
+                height: 145px;
+                border-radius: 25px;
+                background: #DED0DF;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 25px;
+                border: 2px solid #C6AFC7;
+                box-shadow: 0 8px 20px rgba(40, 20, 50, 0.12);
+            }
+
+            .manager .illustration-box {
+                background: #D8DCE8;
+                border-color: #B8BDCF;
+            }
+
+            .illustration-box svg {
+                width: 125px;
+                height: 125px;
+            }
+
+            .role-name {
+                font-size: 24px;
+                font-weight: 750;
+                margin-bottom: 10px;
+            }
+
+            .role-description {
+                color: #686671;
+                font-size: 14px;
+                line-height: 1.7;
+                min-height: 48px;
+            }
+
+            .role-button {
+                display: block;
+                width: 100%;
+                margin-top: auto;
+                padding: 15px 18px;
+                border-radius: 12px;
+                text-align: center;
+                text-decoration: none;
+                background: #765D72;
+                color: #FFFFFF;
+                font-weight: 700;
+                font-size: 15px;
+                border: 2px solid #765D72;
+                box-shadow: 0 5px 14px rgba(40, 20, 50, 0.15);
+                transition: all 0.25s ease;
+            }
+
+                .role-button:hover {
+                    background: #60465D;
+                    border-color: #60465D;
+                    color: #FFFFFF;
+                    transform: translateY(-2px);
+                }
+
+            .manager .role-button {
+                background: #5C617A;
+                border-color: #5C617A;
+            }
+
+                .manager .role-button:hover {
+                    background: #454A63;
+                    border-color: #454A63;
+                }
+
+            .signup-text {
+                color: #B8B6C0;
+                font-size: 14px;
+                margin-top: 30px;
+            }
+
+            .signup-link {
+                color: #D6BFD0;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+                .signup-link:hover {
+                    color: white;
+                    text-decoration: underline;
+                }
+
+            .back-link {
+                display: inline-block;
+                margin-top: 22px;
+                color: #AAA8B4;
+                font-size: 13px;
+                text-decoration: none;
+            }
+
+                .back-link:hover {
+                    color: white;
+                }
+
+            @@media (max-width: 767px) {
+                .role-card {
+                    min-height: 360px;
+                }
+
+                .main-title {
+                    font-size: 30px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    <main class="role-wrapper">
+
+        <div class="text-center mb-5">
+            <div class="top-label">WORKSYNC</div>
+
+            <h1 class="main-title">Welcome to WorkSync</h1>
+
+            <p class="subtitle">
+                Choose your account type to continue.
+                Manage work schedules, leave requests, and approvals in one place.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- EMPLOYEE CARD -->
+            <div class="col-md-6">
+                <div class="role-card">
+
+                    <div class="illustration-box">
+                        <svg viewBox="0 0 120 120" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <rect x="15" y="13" width="45" height="35"
+                                  rx="7" fill="#FFFFFF" />
+
+                            <rect x="20" y="19" width="35" height="23"
+                                  rx="3" fill="#C7B2C2" />
+
+                            <path d="M31 48H45L49 53H27L31 48Z"
+                                  fill="#765D72" />
+
+                            <circle cx="43" cy="64" r="14"
+                                    fill="#D7AFA4" />
+
+                            <path d="M29 63C29 53 36 48 43 48C51 48 57 54 57 63V66H29V63Z"
+                                  fill="#765D72" />
+
+                            <path d="M22 104C23 83 31 73 44 73C57 73 65 83 66 104"
+                                  fill="#5C617A" />
+
+                            <path d="M34 78L44 91L54 78"
+                                  fill="#F0EDF0" />
+
+                            <rect x="69" y="34" width="38" height="48"
+                                  rx="7" fill="#FFFFFF" />
+
+                            <rect x="76" y="43" width="24" height="5"
+                                  rx="2.5" fill="#C7B2C2" />
+
+                            <rect x="76" y="54" width="5" height="5"
+                                  rx="1" fill="#765D72" />
+
+                            <path d="M85 56L87 58L92 52"
+                                  stroke="#765D72" stroke-width="2.5"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+
+                            <rect x="76" y="65" width="24" height="4"
+                                  rx="2" fill="#DCD9DF" />
+
+                            <circle cx="94" cy="91" r="13"
+                                    fill="#D9B9C9" />
+
+                            <path d="M94 84V91L99 94"
+                                  stroke="#765D72" stroke-width="2.5"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <h2 class="role-name">Employee</h2>
+
+                    <p class="role-description">
+                        Access your account, submit leave and overtime requests,
+                        and monitor your request status.
+                    </p>
+
+                    <a href="/Account/Login?role=Employee" class="role-button">
+                        Continue as Employee
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- MANAGER CARD -->
+            <div class="col-md-6">
+                <div class="role-card manager">
+
+                    <div class="illustration-box">
+                        <svg viewBox="0 0 120 120" fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <rect x="17" y="15" width="48" height="58"
+                                  rx="7" fill="#FFFFFF" />
+
+                            <rect x="29" y="11" width="24" height="9"
+                                  rx="4" fill="#5C617A" />
+
+                            <rect x="26" y="31" width="6" height="6"
+                                  rx="1.5" fill="#C7B2C2" />
+
+                            <path d="M38 34H54"
+                                  stroke="#B7B6C1" stroke-width="3"
+                                  stroke-linecap="round" />
+
+                            <rect x="26" y="44" width="6" height="6"
+                                  rx="1.5" fill="#C7B2C2" />
+
+                            <path d="M38 47H54"
+                                  stroke="#B7B6C1" stroke-width="3"
+                                  stroke-linecap="round" />
+
+                            <rect x="26" y="57" width="6" height="6"
+                                  rx="1.5" fill="#C7B2C2" />
+
+                            <path d="M38 60H54"
+                                  stroke="#B7B6C1" stroke-width="3"
+                                  stroke-linecap="round" />
+
+                            <circle cx="83" cy="45" r="15"
+                                    fill="#D7AFA4" />
+
+                            <path d="M68 43C68 32 75 27 83 27C93 27 99 35 98 45H68V43Z"
+                                  fill="#5C617A" />
+
+                            <path d="M63 104C65 79 72 67 84 67C97 67 104 80 106 104"
+                                  fill="#765D72" />
+
+                            <path d="M76 70L84 83L92 70"
+                                  fill="#F0EDF0" />
+
+                            <circle cx="91" cy="89" r="14"
+                                    fill="#D9B9C9" />
+
+                            <path d="M85 89L89 93L97 84"
+                                  stroke="#5C617A" stroke-width="3"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+
+                            <path d="M16 91H47"
+                                  stroke="#A8A9B6" stroke-width="4"
+                                  stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <h2 class="role-name">Manager</h2>
+
+                    <p class="role-description">
+                        Review employee requests, manage approvals,
+                        and oversee leave and overtime records.
+                    </p>
+
+                    <a href="/Account/Login?role=Manager" class="role-button">
+                        Continue as Manager
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center">
+            <p class="signup-text">
+                Don't have an employee account?
+                <a href="/Account/Signup" class="signup-link">Create an account</a>
+            </p>
+
+            <a href="/" class="back-link">
+                ← Back to Home
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>
