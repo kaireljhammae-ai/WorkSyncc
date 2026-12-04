@@ -1,6 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
-using WorkSync.Services;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace WorkSync.Controllers
 {
@@ -11,6 +9,13 @@ namespace WorkSync.Controllers
         public AccountController(UserStore userStore)
         {
             _userStore = userStore;
+        }
+
+        [HttpGet]
+        public IActionResult Login(string role = "Employee")
+        {
+            ViewBag.Role = role;
+            return View();
         }
 
         [HttpGet]
