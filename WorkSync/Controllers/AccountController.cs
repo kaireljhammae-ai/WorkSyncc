@@ -4,8 +4,17 @@ namespace WorkSync.Controllers
 {
     public class AccountController : Controller
     {
-        public IActionResult Role()
+        private readonly UserStore _userStore;
+
+        public AccountController(UserStore userStore)
         {
+            _userStore = userStore;
+        }
+
+        [HttpGet]
+        public IActionResult Login(string role = "Employee")
+        {
+            ViewBag.Role = role;
             return View();
         }
 
