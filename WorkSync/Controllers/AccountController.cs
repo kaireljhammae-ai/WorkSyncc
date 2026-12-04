@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WorkSync.Services;
 
 namespace WorkSync.Controllers
 {
@@ -18,11 +19,6 @@ namespace WorkSync.Controllers
             return View();
         }
 
-        [HttpGet]
-        public IActionResult Login(string role = "Employee")
-        {
-            ViewBag.Role = role;
-            return View();
-        }
+
     }
 }
