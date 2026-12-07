@@ -1,9 +1,7 @@
-﻿
-@{
-    Layout = null;
+﻿@{
+    ViewData["Title"] = "Login";
     var role = ViewBag.Role as string ?? "Employee";
-    var isAdmin = role == "Admin";
-    var title = isAdmin ? "Manager Workspace" : "Employee Workspace";
+    var isManager = role == "Manager";
 }
 
 <!DOCTYPE html>
@@ -11,411 +9,401 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@role Login | WorkSync</title>
+    <title>WorkSync | @role Login</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
-        :root {
-            --purple: #70499e;
-            --dark-purple: #302044;
-            --light-purple: #f5f0fb;
-            --pink: #e9a6c4;
-            --muted: #777080;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            margin: 0;
-            background: #f5f0fb;
-            font-family: Arial, sans-serif;
-            color: var(--dark-purple);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 35px;
-        }
-
-        .login-wrapper {
-            width: 100%;
-            max-width: 1120px;
-            min-height: 650px;
-            background: white;
-            border-radius: 28px;
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: 1.08fr .92fr;
-            box-shadow: 0 25px 70px rgba(48,32,68,.12);
-        }
-
-        .visual-panel {
-            position: relative;
-            padding: 48px;
-            background:
-                radial-gradient(circle at 15% 15%, #ffffff 0, transparent 30%),
-                linear-gradient(145deg, #e9def6, #f7eaf1);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-        }
-
-        .brand {
-            color: var(--purple);
-            font-size: 27px;
-            font-weight: 800;
-            text-decoration: none;
-        }
-
-        .brand span {
-            color: var(--pink);
-        }
-
-        .visual-content {
-            position: relative;
-            z-index: 2;
-            margin-top: 35px;
-        }
-
-        .visual-content h1 {
-            font-size: clamp(30px, 3vw, 43px);
-            font-weight: 800;
-            line-height: 1.18;
-            max-width: 440px;
-            margin-bottom: 17px;
-        }
-
-        .visual-content p {
-            color: #70647d;
-            line-height: 1.8;
-            max-width: 390px;
-        }
-
-        .illustration {
-            width: 100%;
-            max-width: 490px;
-            margin: 20px auto 0;
-            position: relative;
-            z-index: 2;
-        }
-
-        .visual-footer {
-            color: #786b83;
-            font-size: 12px;
-            margin-top: 25px;
-        }
-
-        .form-panel {
-            padding: 65px 55px;
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-        }
-
-        .form-heading {
-            margin-bottom: 35px;
-        }
-
-        .form-heading .tag {
-            display: inline-block;
-            padding: 8px 14px;
-            background: var(--light-purple);
-            color: var(--purple);
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 18px;
-        }
-
-        .form-heading h2 {
-            font-size: 32px;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-
-        .form-heading p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        .form-label {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 9px;
-        }
-
-        .form-control {
-            padding: 14px 15px;
-            border: 1px solid #e8e1ed;
-            border-radius: 12px;
-            font-size: 14px;
-        }
-
-        .form-control:focus {
-            border-color: var(--purple);
-            box-shadow: 0 0 0 4px rgba(112,73,158,.10);
-        }
-
-        .btn-login {
-            width: 100%;
-            padding: 14px;
-            background: var(--purple);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-weight: 700;
-            transition: .2s;
-        }
-
-        .btn-login:hover {
-            background: var(--dark-purple);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .form-link {
-            color: var(--purple);
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        .form-link:hover {
-            color: var(--dark-purple);
-        }
-
-        .bottom-links {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .back-link {
-            display: inline-block;
-            color: var(--muted);
-            font-size: 13px;
-            text-decoration: none;
-            margin-top: 28px;
-        }
-
-        .back-link:hover {
-            color: var(--purple);
-        }
-
-        @@media (max-width: 850px) {
-            body {
-                padding: 18px;
+            * {
+                box-sizing: border-box;
             }
 
-            .login-wrapper {
-                grid-template-columns: 1fr;
-                max-width: 520px;
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: 'Segoe UI', sans-serif;
+                background: linear-gradient(135deg, #211936, #38264f, #514070);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 35px 18px;
+                color: #302044;
+            }
+
+            .auth-wrapper {
+                width: 100%;
+                max-width: 1120px;
+                min-height: 650px;
+                display: grid;
+                grid-template-columns: 1.08fr .92fr;
+                border-radius: 28px;
+                overflow: hidden;
+                background: #eee8f6;
+                box-shadow: 0 25px 70px rgba(12, 7, 24, .35);
             }
 
             .visual-panel {
-                min-height: 380px;
-                padding: 32px;
+                position: relative;
+                overflow: hidden;
+                padding: 45px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                color: #fff;
+                background: linear-gradient(145deg, #312447, #604681);
             }
+
+                .visual-panel:before {
+                    content: "";
+                    position: absolute;
+                    width: 330px;
+                    height: 330px;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,.06);
+                    right: -110px;
+                    top: -100px;
+                }
+
+                .visual-panel:after {
+                    content: "";
+                    position: absolute;
+                    width: 250px;
+                    height: 250px;
+                    border-radius: 50%;
+                    background: rgba(233,166,196,.10);
+                    left: -100px;
+                    bottom: -100px;
+                }
+
+            .brand {
+                position: relative;
+                z-index: 1;
+                font-size: 27px;
+                font-weight: 750;
+                letter-spacing: -.8px;
+            }
+
+                .brand span {
+                    color: #e9a6c4;
+                }
 
             .visual-content {
-                margin-top: 35px;
+                position: relative;
+                z-index: 1;
+                max-width: 470px;
             }
 
-            .visual-content h1 {
-                font-size: 30px;
-            }
+                .visual-content h1 {
+                    font-size: clamp(30px, 4vw, 43px);
+                    line-height: 1.15;
+                    font-weight: 750;
+                    margin-bottom: 18px;
+                }
+
+                .visual-content p {
+                    color: #e5dced;
+                    font-size: 15px;
+                    line-height: 1.8;
+                }
 
             .illustration {
-                max-width: 330px;
+                position: relative;
+                z-index: 1;
+                width: 100%;
+                max-width: 440px;
+                margin: 25px auto 0;
             }
 
             .visual-footer {
-                display: none;
+                position: relative;
+                z-index: 1;
+                color: #d8cce5;
+                font-size: 12px;
             }
 
             .form-panel {
-                padding: 42px 32px;
-            }
-        }
-
-        @@media (max-width: 420px) {
-            .visual-panel {
-                padding: 25px;
+                padding: 55px clamp(28px, 5vw, 65px);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                background: linear-gradient(145deg, #f7f3fb, #e9e0f2);
             }
 
-            .form-panel {
-                padding: 35px 24px;
+            .form-heading {
+                margin-bottom: 34px;
             }
-        }
+
+                .form-heading .eyebrow {
+                    color: #805ca0;
+                    font-size: 12px;
+                    font-weight: 750;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                }
+
+                .form-heading h2 {
+                    color: #302044;
+                    font-size: 34px;
+                    font-weight: 750;
+                    margin: 10px 0;
+                }
+
+                .form-heading p {
+                    color: #777080;
+                    font-size: 14px;
+                }
+
+            .form-label {
+                color: #49365d;
+                font-size: 13px;
+                font-weight: 650;
+                margin-bottom: 8px;
+            }
+
+            .input-wrap {
+                position: relative;
+                margin-bottom: 21px;
+            }
+
+                .input-wrap i {
+                    position: absolute;
+                    left: 16px;
+                    top: 14px;
+                    color: #8b75a1;
+                    font-size: 17px;
+                }
+
+            .form-control {
+                height: 49px;
+                border: 1px solid #d9cce6;
+                border-radius: 12px;
+                background: #fbf9fd;
+                padding-left: 45px;
+                color: #302044;
+                font-size: 14px;
+            }
+
+                .form-control:focus {
+                    background: #fff;
+                    border-color: #805ca0;
+                    box-shadow: 0 0 0 3px rgba(128,92,160,.13);
+                }
+
+            .login-btn {
+                width: 100%;
+                height: 51px;
+                border: 0;
+                border-radius: 12px;
+                background: linear-gradient(100deg, #49315f, #76529a);
+                color: white;
+                font-weight: 700;
+                margin-top: 8px;
+                transition: .2s;
+            }
+
+                .login-btn:hover {
+                    background: linear-gradient(100deg, #38234f, #634080);
+                    transform: translateY(-1px);
+                }
+
+            .form-links {
+                margin-top: 25px;
+                text-align: center;
+                font-size: 13px;
+                color: #777080;
+            }
+
+                .form-links a {
+                    color: #70499e;
+                    font-weight: 700;
+                    text-decoration: none;
+                }
+
+                    .form-links a:hover {
+                        text-decoration: underline;
+                    }
+
+            .validation {
+                color: #b33e66;
+                font-size: 12px;
+                margin-top: 5px;
+            }
+
+            .role-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                background: #e8dcef;
+                color: #634080;
+                padding: 8px 13px;
+                border-radius: 30px;
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 15px;
+            }
+
+            @@media (max-width: 800px) {
+                .auth-wrapper {
+                    grid-template-columns: 1fr;
+                }
+
+                .visual-panel {
+                    min-height: 390px;
+                    padding: 30px;
+                }
+
+                .visual-content h1 {
+                    font-size: 32px;
+                }
+
+                .illustration {
+                    max-width: 340px;
+                }
+
+                .form-panel {
+                    padding: 42px 28px;
+                }
+            }
     </style>
 </head>
 
 <body>
+    <main class="auth-wrapper">
 
-<div class="login-wrapper">
+        <section class="visual-panel">
+            <div class="brand">WorkSync<span>.</span></div>
 
-    <section class="visual-panel">
+            <div class="visual-content">
+                <div class="role-tag">
+                    <i class="bi bi-person-workspace"></i>
+                    @(isManager ? "MANAGER PORTAL" : "EMPLOYEE PORTAL")
+                </div>
 
-        <a href="/" class="brand">Work<span>Sync.</span></a>
+                <h1>
+                    @(isManager
+                        ? "Manage your team with confidence."
+                        : "Your work life, organized in one place.")
+                </h1>
 
-        <div class="visual-content">
-            <h1>
-                @(isAdmin
-                    ? "Better management starts with a better system."
-                    : "Your workday, organized and in sync.")
-            </h1>
+                <p>
+                    @(isManager
+                        ? "Review employee leave, overtime, and undertime requests while keeping your team organized."
+                        : "Access your employee account, manage your leave requests, and keep track of your work schedule.")
+                </p>
 
-            <p>
-                @(isAdmin
-                    ? "Oversee employee requests, organize schedules, and keep your workplace running smoothly."
-                    : "Manage your leave, overtime, and work requests in one organized workspace.")
-            </p>
-        </div>
-
-        <div class="illustration">
-
-            @if (isAdmin)
-            {
-                <svg viewBox="0 0 480 310" width="100%" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="45" y="35" width="390" height="235" rx="20" fill="#ffffff" opacity=".85"/>
-                    <rect x="45" y="35" width="390" height="35" rx="15" fill="#70499e"/>
-                    <circle cx="67" cy="52" r="5" fill="#e9a6c4"/>
-                    <circle cx="85" cy="52" r="5" fill="#ffffff" opacity=".7"/>
-                    <rect x="70" y="92" width="125" height="145" rx="10" fill="#f5f0fb"/>
-                    <rect x="85" y="109" width="72" height="9" rx="4" fill="#70499e"/>
-                    <rect x="85" y="128" width="90" height="6" rx="3" fill="#d9c9e9"/>
-                    <rect x="85" y="151" width="90" height="6" rx="3" fill="#d9c9e9"/>
-                    <rect x="85" y="174" width="90" height="6" rx="3" fill="#d9c9e9"/>
-                    <rect x="85" y="197" width="90" height="6" rx="3" fill="#d9c9e9"/>
-
-                    <rect x="215" y="92" width="195" height="65" rx="10" fill="#f5f0fb"/>
-                    <rect x="232" y="108" width="65" height="8" rx="4" fill="#70499e"/>
-                    <rect x="232" y="127" width="130" height="7" rx="3" fill="#d9c9e9"/>
-                    <rect x="215" y="171" width="90" height="66" rx="10" fill="#f9eaf1"/>
-                    <rect x="325" y="171" width="85" height="66" rx="10" fill="#eee6f7"/>
-
-                    <path d="M270 220 L270 200 L284 190 L296 204 L296 220" fill="#e9a6c4"/>
-                    <path d="M344 220 L344 195 L359 185 L378 198 L378 220" fill="#70499e"/>
-
-                    <circle cx="355" cy="105" r="20" fill="#e9a6c4"/>
-                    <path d="M335 104 Q337 79 357 84 Q377 87 375 106 Q365 94 350 97 Q344 103 335 104" fill="#302044"/>
-                    <path d="M325 155 Q328 124 355 124 Q382 124 385 155 L385 171 L325 171 Z" fill="#70499e"/>
-                    <rect x="335" y="155" width="40" height="25" rx="5" fill="#ffffff"/>
-
-                    <path d="M240 270 L240 286 L190 286 L190 292 L290 292 L290 286 L265 286 L265 270" fill="#a48abb"/>
-                    <rect x="175" y="292" width="130" height="7" rx="3" fill="#70499e"/>
+                <svg class="illustration" viewBox="0 0 470 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="48" y="28" width="370" height="238" rx="20" fill="#F1EAF7" />
+                    <rect x="65" y="46" width="336" height="202" rx="12" fill="#DCCCEB" />
+                    <rect x="83" y="64" width="300" height="166" rx="8" fill="#FBF9FD" />
+                    <rect x="83" y="64" width="300" height="28" rx="8" fill="#76529A" />
+                    <circle cx="99" cy="78" r="4" fill="#F1AA9B" />
+                    <circle cx="113" cy="78" r="4" fill="#E9A6C4" />
+                    <circle cx="127" cy="78" r="4" fill="#F8E8F0" />
+                    <rect x="102" y="111" width="94" height="9" rx="4" fill="#D5C5E3" />
+                    <rect x="102" y="130" width="65" height="7" rx="3" fill="#E7DDED" />
+                    <rect x="102" y="154" width="115" height="55" rx="8" fill="#EEE6F5" />
+                    <rect x="115" y="166" width="40" height="6" rx="3" fill="#76529A" />
+                    <rect x="115" y="180" width="75" height="5" rx="2" fill="#C8B5D9" />
+                    <rect x="230" y="111" width="132" height="98" rx="8" fill="#F4EDF8" />
+                    <rect x="245" y="125" width="65" height="7" rx="3" fill="#76529A" />
+                    <rect x="245" y="143" width="100" height="5" rx="2" fill="#D3C3E1" />
+                    <rect x="245" y="159" width="84" height="5" rx="2" fill="#D3C3E1" />
+                    <rect x="245" y="175" width="95" height="5" rx="2" fill="#D3C3E1" />
+                    <rect x="180" y="266" width="105" height="10" rx="5" fill="#C5B2D7" />
+                    <rect x="210" y="248" width="45" height="20" rx="5" fill="#DCCCEB" />
+                    <circle cx="368" cy="224" r="33" fill="#E9A6C4" />
+                    <path d="M351 225L363 237L386 210" stroke="#56366F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                    <rect x="30" y="190" width="68" height="70" rx="12" fill="#F1AA9B" />
+                    <path d="M49 215H79M49 229H79M49 243H69" stroke="#56366F" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="400" cy="45" r="15" fill="#E9A6C4" />
+                    <path d="M394 45L399 50L407 40" stroke="#56366F" stroke-width="3" stroke-linecap="round" />
                 </svg>
-            }
-            else
+            </div>
+
+            <div class="visual-footer">
+                © @DateTime.Now.Year WorkSync. Employee Leave and Overtime Management System.
+            </div>
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+                <div class="eyebrow">Welcome back</div>
+                <h2>@(isManager ? "Manager Login" : "Employee Login")</h2>
+                <p>Sign in to continue to your WorkSync account.</p>
+            </div>
+
+            @if (ViewBag.Error != null)
             {
-                <svg viewBox="0 0 480 310" width="100%" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="42" y="25" width="396" height="250" rx="22" fill="#ffffff" opacity=".85"/>
-                    <rect x="42" y="25" width="396" height="35" rx="15" fill="#70499e"/>
-                    <circle cx="65" cy="43" r="5" fill="#e9a6c4"/>
-                    <circle cx="83" cy="43" r="5" fill="#ffffff" opacity=".7"/>
-
-                    <rect x="65" y="83" width="155" height="155" rx="12" fill="#f5f0fb"/>
-                    <rect x="85" y="102" width="95" height="9" rx="4" fill="#70499e"/>
-                    <rect x="85" y="126" width="110" height="6" rx="3" fill="#d9c9e9"/>
-                    <rect x="85" y="144" width="110" height="6" rx="3" fill="#d9c9e9"/>
-                    <rect x="85" y="162" width="110" height="6" rx="3" fill="#d9c9e9"/>
-                    <rect x="85" y="192" width="80" height="25" rx="7" fill="#e9a6c4"/>
-
-                    <rect x="240" y="83" width="175" height="80" rx="12" fill="#f9eaf1"/>
-                    <circle cx="274" cy="123" r="19" fill="#e9a6c4"/>
-                    <path d="M267 123 L272 128 L283 116" stroke="#70499e" stroke-width="4" fill="none" stroke-linecap="round"/>
-                    <rect x="304" y="110" width="80" height="7" rx="3" fill="#70499e"/>
-                    <rect x="304" y="127" width="65" height="6" rx="3" fill="#d9c9e9"/>
-
-                    <rect x="240" y="179" width="175" height="59" rx="12" fill="#eee6f7"/>
-                    <rect x="258" y="195" width="100" height="7" rx="3" fill="#70499e"/>
-                    <rect x="258" y="213" width="130" height="6" rx="3" fill="#d9c9e9"/>
-
-                    <circle cx="350" cy="38" r="20" fill="#e9a6c4"/>
-                    <path d="M330 39 Q330 13 351 17 Q369 19 370 40 Q358 27 343 30 Q338 36 330 39" fill="#302044"/>
-
-                    <path d="M155 276 L155 290 L115 290 L115 296 L220 296 L220 290 L190 290 L190 276" fill="#a48abb"/>
-                    <rect x="100" y="296" width="135" height="7" rx="3" fill="#70499e"/>
-                </svg>
+                <div class="alert alert-danger py-2 small">
+                    @ViewBag.Error
+                </div>
             }
 
-        </div>
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success py-2 small">
+                    @TempData["Success"]
+                </div>
+            }
 
-        <div class="visual-footer">
-            © 2026 WorkSync. Making work management simpler.
-        </div>
+            <form action="/Account/Login" method="post">
+                @Html.AntiForgeryToken()
 
-    </section>
+                <input type="hidden" name="role" value="@role" />
 
-    <section class="form-panel">
+                <div class="mb-3">
+                    <label class="form-label" for="email">Email Address</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-envelope"></i>
+                        <input class="form-control"
+                               type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               required
+                               autocomplete="username" />
+                    </div>
+                </div>
 
-        <div class="form-heading">
-            <span class="tag">@role ACCOUNT</span>
-            <h2>Welcome back!</h2>
-            <p>
-                Sign in to your @role account and continue
-                managing your workspace.
-            </p>
-        </div>
+                <div class="mb-2">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-lock"></i>
+                        <input class="form-control"
+                               type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required
+                               autocomplete="current-password" />
+                    </div>
+                </div>
 
-        @if (ViewBag.Error != null)
-        {
-            <div class="alert alert-danger">@ViewBag.Error</div>
-        }
+                <button type="submit" class="login-btn">
+                    Sign In <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </form>
 
-        @if (TempData["Success"] != null)
-        {
-            <div class="alert alert-success">@TempData["Success"]</div>
-        }
+            <div class="form-links">
 
-        <form asp-controller="Account" asp-action="Login" method="post">
-            @Html.AntiForgeryToken()
+                @if (!isManager)
+                {
+                    <div class="mb-3">
+                        Don't have an account?
+                        <a href="/Account/Signup">Create Account</a>
+                    </div>
+                }
 
-            <input type="hidden" name="role" value="@role" />
+                <a href="/Account/Role">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to role selection
+                </a>
 
-            <div class="mb-4">
-                <label class="form-label">Email Address</label>
-                <input type="email"
-                       name="email"
-                       class="form-control"
-                       placeholder="Enter your email"
-                       required />
             </div>
 
-            <div class="mb-4">
-                <label class="form-label">Password</label>
-                <input type="password"
-                       name="password"
-                       class="form-control"
-                       placeholder="Enter your password"
-                       required />
-            </div>
-
-            <button type="submit" class="btn-login">
-                Sign In →
-            </button>
-        </form>
-
-        @if (!isAdmin)
-        {
-            <div class="bottom-links text-center mt-4">
-                Don't have an account?
-                <a asp-controller="Account"
-                   asp-action="Register"
-                   class="form-link">Create Account</a>
-            </div>
-        }
-
-        <a asp-controller="Account"
-           asp-action="Role"
-           class="back-link">← Back to role selection</a>
-
-    </section>
-
-</div>
-
+        </section>
+    </main>
 </body>
 </html>
