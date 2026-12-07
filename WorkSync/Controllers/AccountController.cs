@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+﻿using Microsoft.AspNetCore.Mvc;
 using WorkSync.Services;
 
 namespace WorkSync.Controllers
@@ -18,7 +19,9 @@ namespace WorkSync.Controllers
 
         [HttpGet]
         public IActionResult Role()
+        public IActionResult Login(string role = "Employee")
         {
+            ViewBag.Role = role;
             return View();
         }
 
@@ -141,5 +144,6 @@ namespace WorkSync.Controllers
 
             return RedirectToAction("Index", "Home");
         }
+
     }
 }
