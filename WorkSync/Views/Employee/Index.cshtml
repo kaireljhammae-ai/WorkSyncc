@@ -1,0 +1,233 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["ActivePage"] = "Dashboard";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+
+<!-- WELCOME SECTION -->
+<section class="mb-4">
+    <div class="muted-text small mb-2">EMPLOYEE OVERVIEW</div>
+
+    <h1 class="fw-bold">
+        Welcome back,
+        <span class="pink-text">
+            @(User.Identity?.Name ?? "Employee")!
+        </span>
+    </h1>
+
+    <p class="muted-text">
+        Here's an overview of your leave balance and request activity.
+    </p>
+</section>
+
+<!-- QUICK STATISTICS -->
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="dashboard-card">
+            <div class="stat-icon">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <h2 class="fw-bold mt-3 mb-1">12</h2>
+            <div class="muted-text">Remaining Leave Days</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="dashboard-card">
+            <div class="stat-icon">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <h2 class="fw-bold mt-3 mb-1">2</h2>
+            <div class="muted-text">Pending Requests</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="dashboard-card">
+            <div class="stat-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <h2 class="fw-bold mt-3 mb-1">5</h2>
+            <div class="muted-text">Approved Requests</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- LEAVE BALANCE AND REQUEST SUMMARY -->
+<div class="row g-3 mb-4">
+
+    <!-- LEAVE BALANCE -->
+    <div class="col-lg-7">
+        <div class="dashboard-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                    <h5 class="dashboard-section-title">My Leave Balance</h5>
+                    <p class="muted-text small mb-0">
+                        Overview of your remaining leave credits
+                    </p>
+                </div>
+
+                <i class="bi bi-calendar2-week pink-text fs-4"></i>
+            </div>
+
+            <div class="balance-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>Vacation Leave</strong>
+                        <div class="muted-text small">Remaining credits</div>
+                    </div>
+
+                    <div class="text-end">
+                        <div class="balance-number">8 <span class="muted-text fs-6">days</span></div>
+                        <div class="muted-text small">of 10 days</div>
+                    </div>
+                </div>
+
+                <div class="balance-progress">
+                    <span class="balance-purple" style="width:80%"></span>
+                </div>
+            </div>
+
+            <div class="balance-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>Sick Leave</strong>
+                        <div class="muted-text small">Remaining credits</div>
+                    </div>
+
+                    <div class="text-end">
+                        <div class="balance-number">4 <span class="muted-text fs-6">days</span></div>
+                        <div class="muted-text small">of 5 days</div>
+                    </div>
+                </div>
+
+                <div class="balance-progress">
+                    <span class="balance-pink" style="width:80%"></span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 pt-2">
+                <span class="muted-text small">Total remaining credits</span>
+                <strong class="pink-text fs-5">12 days</strong>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- REQUEST SUMMARY -->
+    <div class="col-lg-5">
+        <div class="dashboard-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="dashboard-section-title">Request Summary</h5>
+                    <p class="muted-text small mb-0">
+                        Your application activity
+                    </p>
+                </div>
+
+                <i class="bi bi-file-earmark-bar-graph pink-text fs-4"></i>
+            </div>
+
+            <div class="summary-row">
+                <div class="summary-label">
+                    <span class="summary-dot" style="background:#b58be6"></span>
+                    <span>All Requests</span>
+                </div>
+                <span class="summary-count">7</span>
+            </div>
+
+            <div class="summary-row">
+                <div class="summary-label">
+                    <span class="summary-dot" style="background:#e9b76d"></span>
+                    <span>Pending</span>
+                </div>
+                <span class="summary-count">2</span>
+            </div>
+
+            <div class="summary-row">
+                <div class="summary-label">
+                    <span class="summary-dot" style="background:#68c99b"></span>
+                    <span>Approved</span>
+                </div>
+                <span class="summary-count">5</span>
+            </div>
+
+            <div class="summary-row">
+                <div class="summary-label">
+                    <span class="summary-dot" style="background:#ff8da3"></span>
+                    <span>Rejected</span>
+                </div>
+                <span class="summary-count">0</span>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- RECENT REQUESTS -->
+<div class="dashboard-card">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <h5 class="dashboard-section-title">Recent Requests</h5>
+            <p class="muted-text small mb-0">
+                A summary of your latest applications
+            </p>
+        </div>
+
+        <a asp-controller="Employee"
+            asp-action="MyRequests"
+            class="text-decoration-none pink-text small fw-bold">
+            View All <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table request-table align-middle">
+            <thead>
+                <tr>
+                    <th>Request Type</th>
+                    <th>Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Vacation Leave</td>
+                    <td>Dec 12–13, 2026</td>
+                    <td>Personal matters</td>
+                    <td>
+                        <span class="status-badge status-pending">Pending</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Sick Leave</td>
+                    <td>Nov 20, 2026</td>
+                    <td>Not feeling well</td>
+                    <td>
+                        <span class="status-badge status-approved">Approved</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Emergency Leave</td>
+                    <td>Oct 15, 2026</td>
+                    <td>Family matter</td>
+                    <td>
+                        <span class="status-badge status-rejected">Rejected</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

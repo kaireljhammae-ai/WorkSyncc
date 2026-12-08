@@ -1,0 +1,349 @@
+﻿
+/* =================================
+   EMPLOYEE LAYOUT
+================================= */
+
+body {
+    background: #1c102e;
+    color: #fff9ff;
+    font-family: 'DM Sans', sans-serif;
+    margin: 0;
+}
+
+.employee-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+}
+
+.employee-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #241533;
+    border-right: 1px solid rgba(255,255,255,.08);
+    padding: 28px 18px;
+}
+
+.employee-main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 38px;
+    align-self: flex-start;
+}
+
+.employee-brand {
+    display: block;
+    margin: 0 0 45px 10px;
+    color: #fff9ff;
+    font-size: 23px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+    .employee-brand span {
+        color: #f0a5cf;
+    }
+
+.sidebar-label {
+    color: #9e8aa9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 22px 12px 12px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c8b6d2;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 12px;
+    margin-bottom: 7px;
+    transition: .2s;
+}
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+        background: rgba(240,165,207,.13);
+        color: #ffd0e8;
+    }
+
+.employee-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 42px;
+}
+
+.muted-text {
+    color: #c8b6d2;
+}
+
+.pink-text {
+    color: #f0a5cf;
+}
+
+.dashboard-card {
+    background: #342047;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 18px;
+    padding: 23px;
+    height: auto;
+    min-height: 0;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(240,165,207,.13);
+    color: #f0a5cf;
+    font-size: 20px;
+}
+
+.primary-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #f0a5cf;
+    color: #29182f;
+    font-weight: 700;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 19px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+    .primary-action:hover {
+        background: #ffd0e8;
+        color: #29182f;
+        transform: translateY(-2px);
+    }
+
+.theme-button {
+    background: #342047;
+    color: #fff9ff;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 9px 13px;
+}
+
+.request-table {
+    color: #fff9ff;
+    --bs-table-bg: transparent;
+    --bs-table-color: #fff9ff;
+    --bs-table-border-color: rgba(255,255,255,.08);
+}
+
+    .request-table th {
+        color: #bdaac8;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+.status-badge {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: rgba(255,205,120,.13);
+    color: #ffd078;
+}
+
+.status-approved {
+    background: rgba(111,220,164,.13);
+    color: #6fdca4;
+}
+
+.status-rejected {
+    background: rgba(255,120,145,.13);
+    color: #ff8da3;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background: #f7f2fa;
+    color: #30243a;
+}
+
+    body.light-mode .employee-sidebar {
+        background: #fffaff;
+        border-right-color: #e8d9ed;
+    }
+
+    body.light-mode .employee-brand {
+        color: #30243a;
+    }
+
+    body.light-mode .sidebar-link {
+        color: #6f6079;
+    }
+
+        body.light-mode .sidebar-link:hover,
+        body.light-mode .sidebar-link.active {
+            background: #f5e5f0;
+            color: #96527d;
+        }
+
+    body.light-mode .sidebar-label,
+    body.light-mode .muted-text {
+        color: #806f89;
+    }
+
+    body.light-mode .dashboard-card {
+        background: #fff;
+        border-color: #e5d7ec;
+        box-shadow: 0 8px 25px rgba(70,40,85,.05);
+    }
+
+    body.light-mode .request-table {
+        --bs-table-color: #30243a;
+        --bs-table-border-color: #eadfec;
+    }
+
+        body.light-mode .request-table th {
+            color: #806f89;
+        }
+
+    body.light-mode .theme-button {
+        background: #fff;
+        color: #30243a;
+        border-color: #e5d7ec;
+    }
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .employee-sidebar {
+        width: 75px;
+        padding: 24px 10px;
+    }
+
+    .employee-brand {
+        font-size: 0;
+        margin: 0 0 35px;
+        text-align: center;
+    }
+
+        .employee-brand i {
+            font-size: 24px;
+        }
+
+    .sidebar-link {
+        justify-content: center;
+        font-size: 0;
+        padding: 14px 5px;
+    }
+
+        .sidebar-link i {
+            font-size: 19px;
+        }
+
+    .sidebar-label {
+        display: none;
+    }
+
+    .employee-main {
+        padding: 24px 18px;
+    }
+}
+
+
+/* =================================
+   EMPLOYEE DASHBOARD
+================================= */
+
+/* Leave Balance */
+
+.balance-item {
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+    .balance-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+.balance-number {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.balance-progress {
+    height: 8px;
+    background: rgba(180,160,195,.18);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+    .balance-progress span {
+        display: block;
+        height: 100%;
+        border-radius: 20px;
+    }
+
+.balance-purple {
+    background: #b58be6;
+}
+
+.balance-pink {
+    background: #f0a5cf;
+}
+
+/* Request Summary */
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+    .summary-row:last-child {
+        border-bottom: none;
+    }
+
+.summary-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.summary-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.summary-count {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* Dashboard Section Headings */
+
+.dashboard-section-title {
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* Light Mode */
+
+body.light-mode .balance-item,
+body.light-mode .summary-row {
+    border-bottom-color: #eadfec;
+}
