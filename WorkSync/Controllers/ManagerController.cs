@@ -11,5 +11,15 @@ namespace WorkSync.Controllers
         {
             return View();
         }
+
+        public IActionResult EmployeeManagement()
+        {
+            return View();
+        }
+
+        public IActionResult PendingRequests()
+        {
+            return View();
+        }
     }
 }

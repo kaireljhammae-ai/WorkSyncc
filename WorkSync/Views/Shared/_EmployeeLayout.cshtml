@@ -9,12 +9,11 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="~/css/site.css" />
-    <link rel="stylesheet" href="~/css/employee.css"
-          asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/employee.css" asp-append-version="true" />
 
     @await RenderSectionAsync("Styles", required: false)
-
 </head>
 
 <body>
@@ -22,42 +21,57 @@
 
         <aside class="employee-sidebar">
 
-            <a href="/" class="employee-brand">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="employee-brand">
                 <i class="bi bi-clock-history"></i>
                 Work<span>Sync</span>
             </a>
 
             <div class="sidebar-label">WORKSPACE</div>
 
-            <a href="/Employee/Index"
+            <a asp-controller="Employee"
+               asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Dashboard" ? "active" : "")">
-                <i class="bi bi-grid"></i> Dashboard
+                <i class="bi bi-grid"></i>
+                Dashboard
             </a>
 
-            <a href="/Employee/ApplyLeave"
+            <a asp-controller="Employee"
+               asp-action="ApplyLeave"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ApplyLeave" ? "active" : "")">
-                <i class="bi bi-calendar-plus"></i> Apply for Leave
+                <i class="bi bi-calendar-plus"></i>
+                Apply for Leave
             </a>
 
-            <a href="/Employee/MyRequests"
+            <a asp-controller="Employee"
+               asp-action="MyRequests"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyRequests" ? "active" : "")">
-                <i class="bi bi-file-earmark-text"></i> My Requests
+                <i class="bi bi-file-earmark-text"></i>
+                My Requests
             </a>
 
-            <a href="/Employee/ApplyOvertime"
-               class="sidebar-link">
-                <i class="bi bi-clock-history"></i> Overtime
+            <a asp-controller="Employee"
+               asp-action="ApplyOvertime"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ApplyOvertime" ? "active" : "")">
+                <i class="bi bi-clock-history"></i>
+                Overtime
             </a>
 
-            <a href="/Employee/ApplyUndertime"
-               class="sidebar-link">
-                <i class="bi bi-clock"></i> Undertime
+            <a asp-controller="Employee"
+               asp-action="ApplyUndertime"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ApplyUndertime" ? "active" : "")">
+                <i class="bi bi-clock"></i>
+                Undertime
             </a>
 
             <div class="sidebar-label">ACCOUNT</div>
 
-            <a href="/" class="sidebar-link">
-                <i class="bi bi-house"></i> Go to Homepage
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="sidebar-link">
+                <i class="bi bi-house"></i>
+                Go to Homepage
             </a>
 
         </aside>
@@ -82,9 +96,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>
