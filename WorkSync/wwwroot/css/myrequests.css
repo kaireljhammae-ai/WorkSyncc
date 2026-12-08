@@ -1,0 +1,72 @@
+﻿
+/* =================================
+   MY REQUESTS - REQUEST DETAILS MODAL
+================================= */
+
+/* Dark mode */
+#requestDetailsModal .modal-content {
+    background-color: #2b1b3d !important;
+    color: #fff9ff !important;
+    border: 1px solid #704b82 !important;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+    opacity: 1 !important;
+}
+
+#requestDetailsModal .modal-header,
+#requestDetailsModal .modal-body,
+#requestDetailsModal .modal-footer {
+    background-color: #2b1b3d !important;
+    color: #fff9ff !important;
+    opacity: 1 !important;
+}
+
+#requestDetailsModal .modal-title {
+    color: #f0a5cf !important;
+}
+
+#requestDetailsModal .modal-body p {
+    color: #fff9ff !important;
+}
+
+#requestDetailsModal .modal-body small {
+    color: #c8b6d2 !important;
+}
+
+#requestDetailsModal .modal-header {
+    border-bottom: 1px solid #51365f;
+}
+
+#requestDetailsModal .modal-footer {
+    border-top: 1px solid #51365f;
+}
+
+#requestDetailsModal .btn-close {
+    filter: invert(1);
+    opacity: 1;
+}
+
+/* Light mode */
+body.light-mode #requestDetailsModal .modal-content,
+body.light-mode #requestDetailsModal .modal-header,
+body.light-mode #requestDetailsModal .modal-body,
+body.light-mode #requestDetailsModal .modal-footer {
+    background-color: #fffaff !important;
+    color: #30243a !important;
+}
+
+    body.light-mode #requestDetailsModal .modal-body p {
+        color: #30243a !important;
+    }
+
+    body.light-mode #requestDetailsModal .modal-body small {
+        color: #806f89 !important;
+    }
+
+body.light-mode #requestDetailsModal .modal-title {
+    color: #a64f83 !important;
+}
+
+body.light-mode #requestDetailsModal .btn-close {
+    filter: none;
+}

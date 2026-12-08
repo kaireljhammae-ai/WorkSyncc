@@ -24,6 +24,19 @@ namespace WorkSync.Services
                 hasher.HashPassword(manager, "Manager123!");
 
             users.TryAdd(manager.Email, manager);
+
+            var employee = new UserAccount
+            {
+                FullName = "Ichi the Witch",
+                Email = "ichi@example.com",
+                Role = "Employee"
+            };
+
+            employee.PasswordHash =
+                hasher.HashPassword(employee, "Ichi123!");
+
+            users.TryAdd(employee.Email, employee);
+        
         }
 
         public bool Register(string fullName, string email, string password)
@@ -31,14 +44,14 @@ namespace WorkSync.Services
             var account = new UserAccount
             {
                 FullName = fullName,
-                Email = email,
+                Email = email.Trim(),
                 Role = "Employee"
             };
 
             account.PasswordHash =
                 hasher.HashPassword(account, password);
 
-            return users.TryAdd(email, account);
+            return users.TryAdd(account.Email, account);
         }
 
         public UserAccount? Login(string email, string password, string role)

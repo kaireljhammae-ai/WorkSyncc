@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-﻿using Microsoft.AspNetCore.Mvc;
 using WorkSync.Services;
 
 namespace WorkSync.Controllers
@@ -17,14 +16,14 @@ namespace WorkSync.Controllers
             _userStore = userStore;
         }
 
+        // GET: Account/Role
         [HttpGet]
         public IActionResult Role()
-        public IActionResult Login(string role = "Employee")
         {
-            ViewBag.Role = role;
             return View();
         }
 
+        // GET: Account/Login
         [HttpGet]
         public IActionResult Login(string role = "Employee")
         {
@@ -37,6 +36,7 @@ namespace WorkSync.Controllers
             return View();
         }
 
+        // POST: Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(
@@ -79,15 +79,22 @@ namespace WorkSync.Controllers
                 principal
             );
 
-            return RedirectToAction("Index", "Home");
+            if (user.Role == "Manager")
+            {
+                return RedirectToAction("Index", "Manager");
+            }
+
+            return RedirectToAction("Index", "Employee");
         }
 
+        // GET: Account/Signup
         [HttpGet]
         public IActionResult Signup()
         {
             return View();
         }
 
+        // POST: Account/Signup
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Signup(
@@ -129,11 +136,13 @@ namespace WorkSync.Controllers
                 return View();
             }
 
-            TempData["Success"] = "Account created successfully. You can now sign in.";
+            TempData["Success"] =
+                "Account created successfully. You can now sign in.";
 
             return RedirectToAction("Login", new { role = "Employee" });
         }
 
+        // POST: Account/Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -144,6 +153,5 @@ namespace WorkSync.Controllers
 
             return RedirectToAction("Index", "Home");
         }
-
     }
 }
