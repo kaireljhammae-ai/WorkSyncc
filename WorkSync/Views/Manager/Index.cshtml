@@ -1,6 +1,207 @@
-﻿@{
+﻿
+@{
     ViewData["Title"] = "Manager Dashboard";
+    ViewData["ActivePage"] = "Dashboard";
+    Layout = "~/Views/Shared/ManagerLayout.cshtml";
 }
 
-<h1>Manager Dashboard</h1>
-<p>Welcome to your WorkSync manager workspace!</p>
+<div class="manager-dashboard">
+
+    <section class="manager-welcome">
+        <div>
+            <span class="manager-eyebrow">MANAGEMENT OVERVIEW</span>
+            <h1>Manager Dashboard</h1>
+            <p>Welcome to your WorkSync workspace. Manage your team and employee requests in one place.</p>
+        </div>
+
+        <a asp-controller="Manager"
+           asp-action="PendingRequests"
+           class="manager-primary-btn">
+            <i class="bi bi-inbox"></i>
+            Review Requests
+        </a>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="manager-stats">
+
+        <div class="manager-stat-card">
+            <div class="manager-stat-icon purple">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <span>Total Employees</span>
+                <h2>0</h2>
+                <small>Registered employees</small>
+            </div>
+        </div>
+
+        <div class="manager-stat-card">
+            <div class="manager-stat-icon orange">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <span>Pending Requests</span>
+                <h2>0</h2>
+                <small>Waiting for review</small>
+            </div>
+        </div>
+
+        <div class="manager-stat-card">
+            <div class="manager-stat-icon green">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <div>
+                <span>Approved Leaves</span>
+                <h2>0</h2>
+                <small>Approved leave requests</small>
+            </div>
+        </div>
+
+        <div class="manager-stat-card">
+            <div class="manager-stat-icon blue">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div>
+                <span>Overtime Requests</span>
+                <h2>0</h2>
+                <small>Submitted overtime requests</small>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- REQUEST MANAGEMENT -->
+    <section class="manager-section">
+
+        <div class="manager-section-heading">
+            <div>
+                <h4>Request Management</h4>
+                <p>Review and manage employee time-related requests.</p>
+            </div>
+        </div>
+
+        <div class="manager-request-grid">
+
+            <a asp-controller="Manager"
+               asp-action="PendingRequests"
+               class="manager-request-card">
+                <div class="manager-request-icon purple">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+                <div>
+                    <h5>Leave Requests</h5>
+                    <p>Review employee leave applications.</p>
+                </div>
+                <i class="bi bi-arrow-up-right manager-arrow"></i>
+            </a>
+
+            <a asp-controller="Manager"
+               asp-action="PendingRequests"
+               class="manager-request-card">
+                <div class="manager-request-icon orange">
+                    <i class="bi bi-clock"></i>
+                </div>
+                <div>
+                    <h5>Overtime Requests</h5>
+                    <p>Review additional working hours.</p>
+                </div>
+                <i class="bi bi-arrow-up-right manager-arrow"></i>
+            </a>
+
+            <a asp-controller="Manager"
+               asp-action="PendingRequests"
+               class="manager-request-card">
+                <div class="manager-request-icon blue">
+                    <i class="bi bi-stopwatch"></i>
+                </div>
+                <div>
+                    <h5>Undertime Requests</h5>
+                    <p>Review early departure applications.</p>
+                </div>
+                <i class="bi bi-arrow-up-right manager-arrow"></i>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- RECENT REQUESTS AND QUICK ACTIONS -->
+    <section class="manager-bottom-grid">
+
+        <div class="manager-panel">
+
+            <div class="manager-section-heading">
+                <div>
+                    <h4>Recent Requests</h4>
+                    <p>Latest employee submissions</p>
+                </div>
+
+                <a asp-controller="Manager"
+                   asp-action="PendingRequests">
+                    View All
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table manager-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Request Type</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="4" class="manager-empty">
+                                <i class="bi bi-inbox"></i>
+                                <strong>No requests yet</strong>
+                                <span>Employee submissions will appear here.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="manager-panel manager-quick-panel">
+
+            <div class="manager-section-heading">
+                <div>
+                    <h4>Quick Actions</h4>
+                    <p>Manage your workplace</p>
+                </div>
+            </div>
+
+            <a asp-controller="Manager"
+               asp-action="EmployeeManagement"
+               class="manager-quick-link">
+                <i class="bi bi-person-lines-fill"></i>
+                <span>Manage Employees</span>
+                <i class="bi bi-chevron-right"></i>
+            </a>
+
+            <a asp-controller="Manager"
+               asp-action="PendingRequests"
+               class="manager-quick-link">
+                <i class="bi bi-clipboard-check"></i>
+                <span>Review Requests</span>
+                <i class="bi bi-chevron-right"></i>
+            </a>
+
+            <a asp-controller="Manager"
+               asp-action="Index"
+               class="manager-quick-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard Overview</span>
+                <i class="bi bi-chevron-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
