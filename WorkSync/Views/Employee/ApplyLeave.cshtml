@@ -1,0 +1,162 @@
+﻿@{
+    ViewData["Title"] = "Apply for Leave";
+    ViewData["ActivePage"] = "ApplyLeave";
+    Layout = "~/Views/Shared/_EmployeeLayout.cshtml";
+}
+
+<div class="mb-4">
+    <h1 class="fw-bold">Apply for Leave</h1>
+    <p class="muted-text">
+        Submit a leave application for your manager to review.
+    </p>
+</div>
+
+<div class="dashboard-card">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="stat-icon">
+            <i class="bi bi-calendar-plus"></i>
+        </div>
+        <div>
+            <h5 class="fw-bold mb-1">Leave Application</h5>
+            <p class="muted-text mb-0">
+                Complete your leave request details.
+            </p>
+        </div>
+    </div>
+
+    <hr class="opacity-25 mb-4" />
+
+    <form id="leaveApplicationForm">
+
+        <!-- Leave Type -->
+        <div class="mb-4">
+            <label for="leaveType" class="form-label fw-semibold">
+                Leave Type <span class="text-danger">*</span>
+            </label>
+
+            <select class="form-select" id="leaveType" required>
+                <option value="">Select leave type</option>
+                <option value="Vacation Leave">Vacation Leave</option>
+                <option value="Sick Leave">Sick Leave</option>
+                <option value="Emergency Leave">Emergency Leave</option>
+                <option value="Personal Leave">Personal Leave</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <small class="muted-text">
+                Choose the type of leave you want to request.
+            </small>
+        </div>
+
+        <!-- Dates -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label for="startDate" class="form-label fw-semibold">
+                    Start Date <span class="text-danger">*</span>
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       id="startDate"
+                       required />
+            </div>
+
+            <div class="col-md-6">
+                <label for="endDate" class="form-label fw-semibold">
+                    End Date <span class="text-danger">*</span>
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       id="endDate"
+                       required />
+            </div>
+        </div>
+
+        <!-- Duration -->
+        <div class="mb-4">
+            <div class="p-3 rounded-3"
+                 style="background: rgba(240, 165, 207, 0.09);">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar-check"
+                       style="color: var(--pink);"></i>
+
+                    <span class="fw-semibold">Leave Duration:</span>
+
+                    <span id="leaveDuration"
+                          style="color: var(--pink);">
+                        Not selected
+                    </span>
+                </div>
+                <small class="muted-text">
+                    Duration is calculated using calendar days.
+                </small>
+            </div>
+        </div>
+
+        <!-- Reason -->
+        <div class="mb-4">
+            <label for="reason" class="form-label fw-semibold">
+                Reason for Leave <span class="text-danger">*</span>
+            </label>
+
+            <textarea class="form-control"
+                      id="reason"
+                      rows="5"
+                      minlength="10"
+                      maxlength="500"
+                      placeholder="Please explain why you are requesting leave..."
+                      required></textarea>
+
+            <div class="d-flex justify-content-between mt-1">
+                <small class="muted-text">
+                    Provide a brief explanation (at least 10 characters).
+                </small>
+
+                <small class="muted-text">
+                    <span id="characterCount">0</span>/500
+                </small>
+            </div>
+        </div>
+
+        <!-- Notice -->
+        <div class="alert alert-info d-flex gap-2 align-items-start">
+            <i class="bi bi-info-circle-fill mt-1"></i>
+            <div>
+                <strong>Before submitting</strong>
+                <p class="mb-0">
+                    Please review your information. Your application
+                    will be subject to manager approval.
+                </p>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <button type="reset" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>
+                Clear Form
+            </button>
+
+            <button type="submit" class="btn"
+                    style="background: var(--pink); color: #24152e; font-weight: 600;">
+                <i class="bi bi-send me-1"></i>
+                Submit Request
+            </button>
+        </div>
+
+    </form>
+
+    <!-- Temporary preview message -->
+    <div id="formMessage"
+         class="alert alert-warning mt-4 mb-0 d-none"
+         role="status">
+        <i class="bi bi-exclamation-circle me-2"></i>
+        Your form is valid! Actual submission will be enabled
+        when the database is connected.
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/applyleave.js" asp-append-version="true"></script>
+}

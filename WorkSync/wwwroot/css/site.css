@@ -1,0 +1,163 @@
+﻿
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   WORKSYNC - GLOBAL STYLES
+======================================== */
+
+:root {
+    --background: #1c102e;
+    --background-light: #29183e;
+    --surface: #342047;
+    --surface-light: #402650;
+    --purple: #a987dc;
+    --pink: #f0a5cf;
+    --pink-light: #ffd0e8;
+    --lavender: #d9c5ff;
+    --white: #fff9ff;
+    --muted: #c8b6d2;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Light theme variables */
+body.light-mode {
+    --background: #f8f3fc;
+    --background-light: #f0e7f8;
+    --surface: #ffffff;
+    --surface-light: #f7effb;
+    --purple: #8962bd;
+    --pink: #d96fa9;
+    --pink-light: #f4b9d8;
+    --lavender: #a98bd1;
+    --white: #342047;
+    --muted: #776783;
+    --border: rgba(70, 42, 88, 0.12);
+    --shadow: 0 12px 35px rgba(70, 42, 88, 0.08);
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--white);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Shared text colors */
+.pink-text {
+    color: var(--pink);
+}
+
+.muted-text {
+    color: var(--muted);
+}
+
+/* Shared theme toggle */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+    .theme-toggle:hover {
+        background: var(--surface-light);
+        transform: translateY(-2px);
+    }
+
+    .theme-toggle i {
+        font-size: 1.1rem;
+    }
+
+/* Shared buttons */
+.btn-primary-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 25px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--pink);
+    color: #29152f;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+    .btn-primary-custom:hover {
+        background: var(--pink-light);
+        color: #29152f;
+        transform: translateY(-2px);
+    }
+
+.btn-secondary-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+    .btn-secondary-custom:hover {
+        background: var(--surface-light);
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+/* Shared card surface */
+.dashboard-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+}
