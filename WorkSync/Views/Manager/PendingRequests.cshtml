@@ -1,5 +1,329 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿
+@model WorkSync.Models.RequestsPageViewModel
+
 @{
+    ViewData["Title"] = Model.PageTitle;
+    ViewData["ActivePage"] = "Requests";
+    Layout = "~/Views/Shared/ManagerLayout.cshtml";
+
+    var requestCount = Model.Requests?.Count ?? 0;
 }
+
+<div class="manager-dashboard request-management-page">
+
+    <!-- PAGE HEADER -->
+    <section class="manager-welcome-panel request-welcome-panel">
+        <div class="manager-welcome-content">
+            <span class="manager-welcome-label">
+                REQUEST MANAGEMENT
+            </span>
+
+            <h1>@Model.PageTitle</h1>
+
+            <p>
+                Review employee submissions, check request details,
+                and make approval decisions.
+            </p>
+        </div>
+
+        <div class="request-header-icon">
+            <i class="bi bi-clipboard2-check-fill"></i>
+        </div>
+    </section>
+
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="request-success-alert">
+            <div class="request-success-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <div>
+                <strong>Action completed successfully</strong>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+        </div>
+    }
+
+
+    <!-- PENDING APPLICATIONS -->
+    <section class="manager-panel pending-applications-panel">
+
+        <!-- PANEL HEADER -->
+        <div class="pending-applications-header">
+            <div class="pending-heading-content">
+                <span class="request-section-label">
+                    REVIEW CENTER
+                </span>
+
+                <h4>Pending Applications</h4>
+
+                <p>
+                    Review and manage employee requests awaiting your decision.
+                </p>
+            </div>
+
+            <div class="pending-count-badge">
+                <i class="bi bi-hourglass-split"></i>
+                <span>@requestCount Pending</span>
+            </div>
+        </div>
+
+
+        <!-- REQUEST FILTERS -->
+        <div class="request-filter-container">
+
+            <div class="request-filter-label">
+                <i class="bi bi-funnel"></i>
+                Filter requests
+            </div>
+
+            <div class="request-filters">
+
+                <a asp-controller="Manager"
+                   asp-action="PendingRequests"
+                   class="@(Model.FilterType == "All" ? "active" : "")">
+                    <i class="bi bi-grid"></i>
+                    All
+                </a>
+
+                <a asp-controller="Manager"
+                   asp-action="LeaveRequests"
+                   class="@(Model.FilterType == "Leave" ? "active" : "")">
+                    <i class="bi bi-calendar-event"></i>
+                    Leave
+                </a>
+
+                <a asp-controller="Manager"
+                   asp-action="OvertimeRequests"
+                   class="@(Model.FilterType == "Overtime" ? "active" : "")">
+                    <i class="bi bi-clock"></i>
+                    Overtime
+                </a>
+
+                <a asp-controller="Manager"
+                   asp-action="UndertimeRequests"
+                   class="@(Model.FilterType == "Undertime" ? "active" : "")">
+                    <i class="bi bi-stopwatch"></i>
+                    Undertime
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="table-responsive request-table-responsive">
+
+            <table class="table manager-table pending-request-table">
+
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Request Type</th>
+                        <th>Submitted</th>
+                        <th>Request Date</th>
+                        <th>Reason</th>
+                        <th class="request-action-heading">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Requests != null && Model.Requests.Any())
+                    {
+                        @foreach (var request in Model.Requests)
+                        {
+                            var requestTypeClass = (request.RequestType ?? "").ToLowerInvariant() switch
+                            {
+                                "leave" => "leave",
+                                "overtime" => "overtime",
+                                "undertime" => "undertime",
+                                _ => "other"
+                            };
+
+                            <tr>
+
+                                <!-- EMPLOYEE -->
+                                <td>
+                                    <div class="request-employee-cell">
+
+                                        <div class="request-employee-avatar">
+                                            @string.Join("", (request.EmployeeName ?? "")
+                                                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                                .Take(2)
+                                                .Select(name => name.Substring(0, 1))
+                                            ).ToUpper()
+                                        </div>
+
+                                        <div class="request-employee-details">
+                                            <strong>@request.EmployeeName</strong>
+                                            <small>@request.Department</small>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+
+                                <!-- REQUEST TYPE -->
+                                <td>
+                                    <span class="request-type-badge @requestTypeClass">
+
+                                        @if (requestTypeClass == "leave")
+                                        {
+                                            <i class="bi bi-calendar-event"></i>
+                                        }
+                                        else if (requestTypeClass == "overtime")
+                                        {
+                                            <i class="bi bi-clock"></i>
+                                        }
+                                        else if (requestTypeClass == "undertime")
+                                        {
+                                            <i class="bi bi-stopwatch"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-file-earmark-text"></i>
+                                        }
+
+                                        @request.RequestType
+                                    </span>
+                                </td>
+
+
+                                <!-- SUBMITTED DATE -->
+                                <td>
+                                    <div class="request-date-cell">
+                                        <i class="bi bi-calendar3"></i>
+                                        @request.DateSubmitted.ToString("MMM dd, yyyy")
+                                    </div>
+                                </td>
+
+
+                                <!-- REQUEST DATE -->
+                                <td>
+                                    <div class="request-date-range">
+                                        <i class="bi bi-calendar2-week"></i>
+
+                                        <span>
+                                            @request.StartDate.ToString("MMM dd")
+
+                                            @if (request.EndDate.Date != request.StartDate.Date)
+                                            {
+                                                <span>
+                                                    - @request.EndDate.ToString("MMM dd, yyyy")
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span>
+                                                    , @request.StartDate.Year
+                                                </span>
+                                            }
+                                        </span>
+                                    </div>
+                                </td>
+
+
+                                <!-- REASON -->
+                                <td>
+                                    <div class="request-reason">
+                                        @request.Reason
+                                    </div>
+                                </td>
+
+
+                                <!-- ACTION BUTTONS -->
+                                <td>
+                                    <div class="request-actions">
+
+                                        <form asp-controller="Manager"
+                                              asp-action="Approve"
+                                              method="post">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@request.Id" />
+
+                                            <button type="submit"
+                                                    class="request-approve"
+                                                    title="Approve request"
+                                                    aria-label="Approve request">
+
+                                                <i class="bi bi-check-lg"></i>
+
+                                            </button>
+                                        </form>
+
+
+                                        <form asp-controller="Manager"
+                                              asp-action="Reject"
+                                              method="post">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@request.Id" />
+
+                                            <button type="submit"
+                                                    class="request-reject"
+                                                    title="Reject request"
+                                                    aria-label="Reject request">
+
+                                                <i class="bi bi-x-lg"></i>
+
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="request-empty-state">
+
+                                <div>
+                                    <div class="request-empty-icon">
+                                        <i class="bi bi-inbox"></i>
+                                    </div>
+
+                                    <strong>No pending requests</strong>
+
+                                    <span>
+                                        There are no requests under this category right now.
+                                    </span>
+                                </div>
+
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PANEL FOOTER -->
+        <div class="pending-applications-footer">
+
+            <span>
+                <i class="bi bi-info-circle"></i>
+                Showing @requestCount pending request(s)
+            </span>
+
+            <span>
+                WorkSync Request Management
+            </span>
+
+        </div>
+
+    </section>
+
+</div>

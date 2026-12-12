@@ -16,27 +16,22 @@ namespace WorkSync.Controllers
             _userStore = userStore;
         }
 
-        // GET: Account/Role
         [HttpGet]
         public IActionResult Role()
         {
             return View();
         }
 
-        // GET: Account/Login
         [HttpGet]
         public IActionResult Login(string role = "Employee")
         {
             if (role != "Employee" && role != "Manager")
-            {
                 role = "Employee";
-            }
 
             ViewBag.Role = role;
             return View();
         }
 
-        // POST: Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(
@@ -56,7 +51,9 @@ namespace WorkSync.Controllers
             if (user == null)
             {
                 ViewBag.Role = role;
-                ViewBag.Error = "Incorrect email, password, or account type.";
+                ViewBag.Error =
+                    "Incorrect email, password, or account type.";
+
                 return View();
             }
 
@@ -80,29 +77,35 @@ namespace WorkSync.Controllers
             );
 
             if (user.Role == "Manager")
-            {
                 return RedirectToAction("Index", "Manager");
-            }
 
             return RedirectToAction("Index", "Employee");
         }
 
-        // GET: Account/Signup
         [HttpGet]
-        public IActionResult Signup()
+        public IActionResult Signup(string role = "Employee")
         {
+            if (role != "Employee" && role != "Manager")
+                role = "Employee";
+
+            ViewBag.Role = role;
             return View();
         }
 
-        // POST: Account/Signup
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Signup(
             string fullName,
             string email,
             string password,
-            string confirmPassword)
+            string confirmPassword,
+            string role)
         {
+            if (role != "Employee" && role != "Manager")
+                role = "Employee";
+
+            ViewBag.Role = role;
+
             if (string.IsNullOrWhiteSpace(fullName) ||
                 string.IsNullOrWhiteSpace(email) ||
                 string.IsNullOrWhiteSpace(password) ||
@@ -114,7 +117,9 @@ namespace WorkSync.Controllers
 
             if (password.Length < 8)
             {
-                ViewBag.Error = "Password must contain at least 8 characters.";
+                ViewBag.Error =
+                    "Password must contain at least 8 characters.";
+
                 return View();
             }
 
@@ -127,22 +132,24 @@ namespace WorkSync.Controllers
             bool registered = _userStore.Register(
                 fullName,
                 email,
-                password
+                password,
+                role
             );
 
             if (!registered)
             {
-                ViewBag.Error = "This email is already registered.";
+                ViewBag.Error =
+                    "This email is already registered.";
+
                 return View();
             }
 
             TempData["Success"] =
                 "Account created successfully. You can now sign in.";
 
-            return RedirectToAction("Login", new { role = "Employee" });
+            return RedirectToAction("Login", new { role = role });
         }
 
-        // POST: Account/Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()

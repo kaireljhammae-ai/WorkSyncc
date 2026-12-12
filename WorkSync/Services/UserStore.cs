@@ -1,4 +1,5 @@
-﻿using System.Collections.Concurrent;
+﻿
+using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Identity;
 using WorkSync.Models;
 
@@ -36,16 +37,22 @@ namespace WorkSync.Services
                 hasher.HashPassword(employee, "Ichi123!");
 
             users.TryAdd(employee.Email, employee);
-        
         }
 
-        public bool Register(string fullName, string email, string password)
+        public bool Register(
+            string fullName,
+            string email,
+            string password,
+            string role = "Employee")
         {
+            if (role != "Employee" && role != "Manager")
+                return false;
+
             var account = new UserAccount
             {
-                FullName = fullName,
+                FullName = fullName.Trim(),
                 Email = email.Trim(),
-                Role = "Employee"
+                Role = role
             };
 
             account.PasswordHash =
@@ -54,17 +61,27 @@ namespace WorkSync.Services
             return users.TryAdd(account.Email, account);
         }
 
-        public UserAccount? Login(string email, string password, string role)
+        public UserAccount? Login(
+            string email,
+            string password,
+            string role)
         {
-            if (!users.TryGetValue(email, out var account))
+            if (string.IsNullOrWhiteSpace(email))
                 return null;
 
-            if (!string.Equals(account.Role, role,
+            if (!users.TryGetValue(email.Trim(), out var account))
+                return null;
+
+            if (!string.Equals(
+                account.Role,
+                role,
                 StringComparison.OrdinalIgnoreCase))
                 return null;
 
             var result = hasher.VerifyHashedPassword(
-                account, account.PasswordHash, password);
+                account,
+                account.PasswordHash,
+                password);
 
             return result == PasswordVerificationResult.Failed
                 ? null
