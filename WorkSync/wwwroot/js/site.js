@@ -1,49 +1,69 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+﻿
+document.addEventListener("DOMContentLoaded", function () {
 
-    const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeText = document.getElementById("themeText");
+    const themeKey = "worksync-theme";
+    const toggle = document.getElementById("themeToggle");
+    const icon = document.getElementById("themeIcon");
+    const text = document.getElementById("themeText");
 
-    if (!themeToggle || !themeIcon || !themeText) {
-        return;
-    }
+    function applyTheme(theme) {
 
-    // Load saved theme
-    let savedTheme = localStorage.getItem("worksync-theme");
+        document.documentElement.setAttribute("data-theme", theme);
 
-    if (savedTheme === "light") {
-        document.body.classList.add("light-mode");
-    }
+        document.body.classList.toggle(
+            "light-mode",
+            theme === "light"
+        );
 
-    updateThemeButton();
-
-    // Toggle theme
-    themeToggle.addEventListener("click", function () {
-
-        document.body.classList.toggle("light-mode");
-
-        const currentTheme = document.body.classList.contains("light-mode")
-            ? "light"
-            : "dark";
-
-        localStorage.setItem("worksync-theme", currentTheme);
-
-        updateThemeButton();
-    });
-
-    function updateThemeButton() {
-
-        const isLight = document.body.classList.contains("light-mode");
-
-        if (isLight) {
-            themeIcon.className = "bi bi-moon-stars-fill";
-            themeText.textContent = "Dark Mode";
-            themeToggle.setAttribute("aria-label", "Switch to dark mode");
-        } else {
-            themeIcon.className = "bi bi-sun-fill";
-            themeText.textContent = "Light Mode";
-            themeToggle.setAttribute("aria-label", "Switch to light mode");
+        if (icon) {
+            icon.className = theme === "dark"
+                ? "bi bi-sun-fill"
+                : "bi bi-moon-fill";
         }
+
+        if (text) {
+            text.textContent = theme === "dark"
+                ? "Light Mode"
+                : "Dark Mode";
+        }
+
+        if (toggle) {
+            toggle.setAttribute(
+                "aria-label",
+                theme === "dark"
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
+            );
+        }
+    }
+
+    let savedTheme = "dark";
+
+    try {
+        savedTheme = localStorage.getItem(themeKey) || "dark";
+    } catch (error) {
+        savedTheme = "dark";
+    }
+
+    applyTheme(savedTheme);
+
+    if (toggle) {
+        toggle.addEventListener("click", function () {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme") || "dark";
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(newTheme);
+
+            try {
+                localStorage.setItem(themeKey, newTheme);
+            } catch (error) {
+                console.warn("Unable to save theme preference.");
+            }
+        });
     }
 
 });

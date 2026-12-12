@@ -386,22 +386,21 @@
                 </button>
             </form>
 
-            <div class="form-links">
+            
+<div class="form-links">
 
-                @if (!isManager)
-                {
-                    <div class="mb-3">
-                        Don't have an account?
-                        <a href="/Account/Signup">Create Account</a>
-                    </div>
-                }
+    <div class="mb-3">
+        Don't have an account?
+        <a href="/Account/Signup?role=@role">Create Account</a>
+    </div>
 
-                <a href="/Account/Role">
-                    <i class="bi bi-arrow-left me-1"></i>
-                    Back to role selection
-                </a>
+    <a href="/Account/Role">
+        <i class="bi bi-arrow-left me-1"></i>
+        Back to role selection
+    </a>
 
-            </div>
+</div>
+
 
         </section>
     </main>

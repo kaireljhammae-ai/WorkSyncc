@@ -1,411 +1,426 @@
 ﻿
-:root {
-    --manager-bg: #f7f5fc;
-    --manager-card: #ffffff;
-    --manager-text: #29243a;
-    --manager-muted: #89849a;
-    --manager-border: #eeeaf5;
-    --manager-purple: #7650c9;
-    --manager-purple-light: #f0eafd;
-    --manager-shadow: 0 5px 22px rgba(45, 30, 80, 0.05);
-}
+/* =========================================
+   WORKSYNC MANAGER PROFILE TOP BAR
+========================================= */
 
-html[data-theme="dark"] {
-    --manager-bg: #171421;
-    --manager-card: #231e30;
-    --manager-text: #f3efff;
-    --manager-muted: #aaa2bb;
-    --manager-border: #393147;
-    --manager-purple: #ad8af5;
-    --manager-purple-light: #382b50;
-    --manager-shadow: 0 5px 22px rgba(0, 0, 0, 0.15);
-}
-
-body,
-.employee-layout,
-.employee-main {
-    background: var(--manager-bg);
-    color: var(--manager-text);
-    transition: background .25s ease, color .25s ease;
-}
-
-.employee-sidebar,
-.employee-topbar {
-    background: var(--manager-card);
-    color: var(--manager-text);
-    border-color: var(--manager-border);
-}
-
-.manager-dashboard {
-    padding: 28px;
-    color: var(--manager-text);
-}
-
-.manager-welcome {
+.manager-topbar {
+    width: 100%;
+    min-height: 105px;
+    padding: 20px 32px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
-    margin-bottom: 28px;
+    border: none;
+    background: transparent;
 }
 
-.manager-eyebrow {
-    color: var(--manager-purple);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.manager-welcome h1 {
-    font-size: 30px;
-    font-weight: 800;
-    margin: 8px 0;
-    color: var(--manager-text);
-}
-
-.manager-welcome p,
-.manager-section-heading p {
-    color: var(--manager-muted);
-    margin-bottom: 0;
-    font-size: 14px;
-}
-
-.manager-primary-btn {
-    background: var(--manager-purple);
-    color: white !important;
-    padding: 12px 18px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: .2s;
-}
-
-    .manager-primary-btn:hover {
-        opacity: .88;
-        transform: translateY(-2px);
-    }
-
-.manager-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 17px;
-    margin-bottom: 35px;
-}
-
-.manager-stat-card {
+.manager-topbar-profile {
     display: flex;
     align-items: center;
     gap: 15px;
-    padding: 22px 17px;
-    background: var(--manager-card);
-    border: 1px solid var(--manager-border);
-    border-radius: 15px;
-    box-shadow: var(--manager-shadow);
 }
 
-.manager-stat-icon,
-.manager-request-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    display: grid;
-    place-items: center;
+.manager-topbar-avatar {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D8B5F4;
+    color: #32183F;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.manager-topbar-details h5 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.manager-topbar-details span {
+    font-size: 14px;
+}
+
+.manager-topbar .theme-button {
+    flex-shrink: 0;
     border-radius: 13px;
-    font-size: 21px;
 }
 
-.manager-stat-card span {
-    display: block;
-    color: var(--manager-muted);
-    font-size: 12px;
-    font-weight: 600;
-}
+/* =========================================
+   WELCOME PANEL
+========================================= */
 
-.manager-stat-card h2 {
-    font-size: 27px;
-    font-weight: 800;
-    margin: 3px 0;
-    color: var(--manager-text);
-}
-
-.manager-stat-card small {
-    font-size: 11px;
-    color: var(--manager-muted);
-}
-
-.purple {
-    background: #eee7fc;
-    color: #7650c9;
-}
-
-.orange {
-    background: #fff0df;
-    color: #dc8b32;
-}
-
-.green {
-    background: #e4f6ed;
-    color: #269b68;
-}
-
-.blue {
-    background: #e4efff;
-    color: #477bd2;
-}
-
-.manager-section {
-    margin-bottom: 32px;
-}
-
-.manager-section-heading {
+.manager-welcome-panel {
+    width: 100%;
+    min-height: 200px;
+    padding: 32px;
+    margin-bottom: 30px;
+    border-radius: 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 17px;
+    gap: 30px;
 }
 
-    .manager-section-heading h4 {
-        font-size: 17px;
-        font-weight: 750;
-        margin-bottom: 5px;
-        color: var(--manager-text);
-    }
-
-    .manager-section-heading a {
-        color: var(--manager-purple);
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 650;
-    }
-
-.manager-request-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 17px;
+.manager-welcome-content {
+    flex: 1;
 }
 
-.manager-request-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 20px;
-    background: var(--manager-card);
-    border: 1px solid var(--manager-border);
-    border-radius: 14px;
-    text-decoration: none;
-    color: var(--manager-text);
-    box-shadow: var(--manager-shadow);
-    transition: .2s;
-}
-
-    .manager-request-card:hover {
-        border-color: var(--manager-purple);
-        transform: translateY(-3px);
-        color: var(--manager-text);
-    }
-
-.manager-request-icon {
-    width: 43px;
-    height: 43px;
-    min-width: 43px;
-}
-
-.manager-request-card h5 {
+.manager-welcome-label {
+    display: block;
+    margin-bottom: 12px;
     font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #F4A5D0;
+}
+
+.manager-welcome-content h1 {
+    margin: 0 0 12px;
+    font-size: clamp(27px, 3vw, 43px);
     font-weight: 750;
-    margin-bottom: 5px;
+    line-height: 1.2;
 }
 
-.manager-request-card p {
-    color: var(--manager-muted);
-    font-size: 11px;
+.manager-welcome-content p {
     margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
-.manager-arrow {
-    margin-left: auto;
-    color: var(--manager-muted);
-}
-
-.manager-bottom-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr);
-    gap: 18px;
-}
-
-.manager-panel {
-    min-width: 0;
-    background: var(--manager-card);
-    border: 1px solid var(--manager-border);
-    border-radius: 15px;
-    padding: 22px;
-    box-shadow: var(--manager-shadow);
-}
-
-.manager-table {
-    margin-bottom: 0;
-    color: var(--manager-text);
-    --bs-table-bg: transparent;
-    --bs-table-color: var(--manager-text);
-    --bs-table-border-color: var(--manager-border);
-}
-
-    .manager-table th {
-        font-size: 11px;
-        color: var(--manager-muted);
-        font-weight: 700;
-        padding: 14px 10px;
-        white-space: nowrap;
-    }
-
-    .manager-table td {
-        font-size: 13px;
-        padding: 14px 10px;
-    }
-
-.manager-empty {
-    text-align: center;
-    padding: 35px 10px !important;
-}
-
-    .manager-empty i {
-        display: block;
-        font-size: 30px;
-        color: var(--manager-purple);
-        margin-bottom: 10px;
-    }
-
-    .manager-empty strong,
-    .manager-empty span {
-        display: block;
-    }
-
-    .manager-empty span {
-        color: var(--manager-muted);
-        margin-top: 5px;
-        font-size: 12px;
-    }
-
-.manager-quick-link {
-    display: flex;
+.manager-welcome-button {
+    min-width: 225px;
+    min-height: 60px;
+    padding: 15px 23px;
+    border-radius: 13px;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
-    padding: 16px 3px;
-    border-bottom: 1px solid var(--manager-border);
     text-decoration: none;
-    color: var(--manager-text);
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
 }
 
-    .manager-quick-link:last-child {
-        border-bottom: none;
+    .manager-welcome-button:hover {
+        transform: translateY(-2px);
     }
 
-    .manager-quick-link > i:first-child {
-        color: var(--manager-purple);
-        font-size: 19px;
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .manager-topbar {
+    background: transparent;
+}
+
+html[data-theme="dark"] .manager-topbar-details h5 {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .manager-topbar-details span {
+    color: #DCC7EF;
+}
+
+html[data-theme="dark"] .manager-welcome-panel {
+    background: linear-gradient(120deg, #382044, #40234F);
+    border: 1px solid rgba(204, 161, 231, 0.13);
+}
+
+html[data-theme="dark"] .manager-welcome-content h1 {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .manager-welcome-content p {
+    color: #E4D5F1;
+}
+
+html[data-theme="dark"] .manager-welcome-button {
+    background: #F0A2CF;
+    color: #301638;
+}
+
+    html[data-theme="dark"] .manager-welcome-button:hover {
+        background: #F6B5DA;
+        color: #301638;
     }
 
-    .manager-quick-link > i:last-child {
-        margin-left: auto;
-        color: var(--manager-muted);
-        font-size: 12px;
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+html[data-theme="light"] .manager-topbar {
+    background: transparent;
+}
+
+html[data-theme="light"] .manager-topbar-details h5 {
+    color: #39234D;
+}
+
+html[data-theme="light"] .manager-topbar-details span {
+    color: #745D8B;
+}
+
+html[data-theme="light"] .manager-welcome-panel {
+    background: #F0E5FA;
+    border: 1px solid #E2D1F0;
+}
+
+html[data-theme="light"] .manager-welcome-label {
+    color: #9A5C9B;
+}
+
+html[data-theme="light"] .manager-welcome-content h1 {
+    color: #39234D;
+}
+
+html[data-theme="light"] .manager-welcome-content p {
+    color: #705A83;
+}
+
+html[data-theme="light"] .manager-welcome-button {
+    background: #EFA3CE;
+    color: #392044;
+}
+
+    html[data-theme="light"] .manager-welcome-button:hover {
+        background: #E88FC2;
+        color: #392044;
     }
 
-    .manager-quick-link:hover {
-        color: var(--manager-purple);
+/* =========================================
+   LOG OUT SIDEBAR BUTTON
+========================================= */
+
+.manager-logout-link,
+.logout-link {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+    .manager-logout-link:hover,
+    .logout-link:hover {
+        color: #EFA3CE;
     }
 
-.theme-button {
-    background: var(--manager-purple-light);
-    color: var(--manager-purple);
-    border: 1px solid var(--manager-border);
-    border-radius: 9px;
-    padding: 9px 13px;
+/* =========================================
+   LOG OUT CONFIRMATION MODAL
+========================================= */
+
+.logout-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 7, 25, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+    /* IMPORTANT: displays the modal when it has the show class */
+    .logout-modal.show {
+        display: flex !important;
+    }
+
+.logout-modal-content {
+    position: relative;
+    width: 390px;
+    max-width: 100%;
+    padding: 35px 30px;
+    border-radius: 20px;
+    background: #E9DFFF;
+    color: #39205D;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.logout-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #72558F;
+    font-size: 26px;
     cursor: pointer;
 }
 
-html[data-theme="dark"] .employee-sidebar .sidebar-link {
-    color: var(--manager-muted);
+.logout-modal-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #D5C0F3;
+    color: #67409A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    font-size: 29px;
 }
 
-    html[data-theme="dark"] .employee-sidebar .sidebar-link.active {
-        background: var(--manager-purple-light);
-        color: var(--manager-purple);
+.logout-modal-content h4 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.logout-modal-content p {
+    font-size: 14px;
+    color: #68527F;
+    margin-bottom: 25px;
+}
+
+.logout-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+    .logout-modal-actions form {
+        margin: 0;
     }
 
-html[data-theme="dark"] .manager-stat-icon.purple,
-html[data-theme="dark"] .manager-request-icon.purple {
-    background: #382b50;
-    color: #c4a7ff;
+.logout-cancel,
+.logout-confirm {
+    padding: 11px 25px;
+    border-radius: 9px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-html[data-theme="dark"] .manager-stat-icon.orange,
-html[data-theme="dark"] .manager-request-icon.orange {
-    background: #493525;
-    color: #ffc078;
+.logout-cancel {
+    background: #D4C3EA;
+    color: #39205D;
 }
 
-html[data-theme="dark"] .manager-stat-icon.green {
-    background: #244437;
-    color: #83d9ac;
-}
-
-html[data-theme="dark"] .manager-stat-icon.blue,
-html[data-theme="dark"] .manager-request-icon.blue {
-    background: #273b59;
-    color: #9bc2ff;
-}
-
-@media (max-width: 1100px) {
-    .manager-stats {
-        grid-template-columns: repeat(2, 1fr);
+    .logout-cancel:hover {
+        background: #C5AFE3;
     }
 
-    .manager-bottom-grid {
-        grid-template-columns: 1fr;
-    }
+.logout-confirm {
+    background: #67409A;
+    color: white;
 }
 
-@media (max-width: 700px) {
-    .manager-dashboard {
-        padding: 17px;
+    .logout-confirm:hover {
+        background: #4D2D79;
     }
 
-    .manager-welcome {
-        align-items: flex-start;
+/* =========================================
+   DARK MODE LOGOUT MODAL
+========================================= */
+
+html[data-theme="dark"] .logout-modal-content {
+    background: linear-gradient(120deg, #382044, #40234F);
+    color: #FFFFFF;
+    border: 1px solid rgba(204, 161, 231, 0.2);
+}
+
+html[data-theme="dark"] .logout-close {
+    color: #E4D5F1;
+}
+
+html[data-theme="dark"] .logout-modal-icon {
+    background: rgba(240, 162, 207, 0.18);
+    color: #F0A2CF;
+}
+
+html[data-theme="dark"] .logout-modal-content p {
+    color: #E4D5F1;
+}
+
+html[data-theme="dark"] .logout-cancel {
+    background: #60466E;
+    color: #FFFFFF;
+}
+
+    html[data-theme="dark"] .logout-cancel:hover {
+        background: #755486;
+    }
+
+html[data-theme="dark"] .logout-confirm {
+    background: #F0A2CF;
+    color: #301638;
+}
+
+    html[data-theme="dark"] .logout-confirm:hover {
+        background: #F6B5DA;
+    }
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .manager-topbar {
+        padding: 18px;
+        min-height: 90px;
+    }
+
+    .manager-topbar-avatar {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        font-size: 19px;
+    }
+
+    .manager-topbar-details h5 {
+        font-size: 15px;
+    }
+
+    .manager-topbar-details span {
+        font-size: 12px;
+    }
+
+    .manager-welcome-panel {
         flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
     }
 
-        .manager-welcome h1 {
-            font-size: 25px;
-        }
-
-    .manager-request-grid {
-        grid-template-columns: 1fr;
+    .manager-welcome-button {
+        width: 100%;
     }
+}
 
-    .manager-stats {
+@media (max-width: 480px) {
+
+    .manager-topbar {
         gap: 10px;
+        padding: 15px;
     }
 
-    .manager-stat-card {
-        padding: 15px 10px;
-        gap: 9px;
+    .manager-topbar-avatar {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
     }
 
-    .manager-stat-icon {
-        width: 38px;
-        height: 38px;
-        min-width: 38px;
-        font-size: 17px;
+    .manager-topbar .theme-button {
+        padding: 9px 12px;
+        font-size: 12px;
     }
 
-    .manager-stat-card h2 {
-        font-size: 23px;
+    .manager-welcome-content h1 {
+        font-size: 27px;
+    }
+
+    .manager-welcome-content p {
+        font-size: 14px;
     }
 }

@@ -21,5 +21,15 @@ namespace WorkSync.Controllers
         {
             return View();
         }
+
+        public IActionResult ApplyOvertime()
+        {
+            return View();
+        }
+
+        public IActionResult ApplyUndertime()
+        {
+            return View();
+        }
     }
 }

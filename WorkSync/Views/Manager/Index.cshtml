@@ -1,4 +1,6 @@
 ﻿
+@model WorkSync.Models.ManagerDashboardViewModel
+
 @{
     ViewData["Title"] = "Manager Dashboard";
     ViewData["ActivePage"] = "Dashboard";
@@ -7,20 +9,38 @@
 
 <div class="manager-dashboard">
 
-    <section class="manager-welcome">
-        <div>
-            <span class="manager-eyebrow">MANAGEMENT OVERVIEW</span>
-            <h1>Manager Dashboard</h1>
-            <p>Welcome to your WorkSync workspace. Manage your team and employee requests in one place.</p>
-        </div>
+    <!-- WELCOME PANEL -->
+    <section class="manager-welcome-panel">
+        <div class="manager-welcome-content">
 
-        <a asp-controller="Manager"
-           asp-action="PendingRequests"
-           class="manager-primary-btn">
-            <i class="bi bi-inbox"></i>
-            Review Requests
-        </a>
+            <span class="manager-welcome-label">MANAGEMENT OVERVIEW</span>
+
+            <div class="manager-welcome-heading">
+                <h1>Welcome, @Model.FirstName!</h1>
+
+                <a asp-controller="Manager"
+                   asp-action="PendingRequests"
+                   class="manager-welcome-button">
+                    <i class="bi bi-clipboard-check"></i>
+                    Review Requests
+                </a>
+            </div>
+
+            <p>
+                Here's what's happening in your workplace today.
+                Manage employees, monitor requests, and keep everything organized.
+            </p>
+
+        </div>
     </section>
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
 
     <!-- STATISTICS -->
     <section class="manager-stats">
@@ -31,8 +51,8 @@
             </div>
             <div>
                 <span>Total Employees</span>
-                <h2>0</h2>
-                <small>Registered employees</small>
+                <h2>@Model.TotalEmployees</h2>
+                <small>Sample employee records</small>
             </div>
         </div>
 
@@ -42,7 +62,7 @@
             </div>
             <div>
                 <span>Pending Requests</span>
-                <h2>0</h2>
+                <h2>@Model.PendingRequests</h2>
                 <small>Waiting for review</small>
             </div>
         </div>
@@ -53,7 +73,7 @@
             </div>
             <div>
                 <span>Approved Leaves</span>
-                <h2>0</h2>
+                <h2>@Model.ApprovedLeaves</h2>
                 <small>Approved leave requests</small>
             </div>
         </div>
@@ -64,8 +84,8 @@
             </div>
             <div>
                 <span>Overtime Requests</span>
-                <h2>0</h2>
-                <small>Submitted overtime requests</small>
+                <h2>@Model.OvertimeRequests</h2>
+                <small>All overtime submissions</small>
             </div>
         </div>
 
@@ -83,9 +103,7 @@
 
         <div class="manager-request-grid">
 
-            <a asp-controller="Manager"
-               asp-action="PendingRequests"
-               class="manager-request-card">
+            <a asp-action="LeaveRequests" class="manager-request-card">
                 <div class="manager-request-icon purple">
                     <i class="bi bi-calendar-event"></i>
                 </div>
@@ -96,9 +114,7 @@
                 <i class="bi bi-arrow-up-right manager-arrow"></i>
             </a>
 
-            <a asp-controller="Manager"
-               asp-action="PendingRequests"
-               class="manager-request-card">
+            <a asp-action="OvertimeRequests" class="manager-request-card">
                 <div class="manager-request-icon orange">
                     <i class="bi bi-clock"></i>
                 </div>
@@ -109,9 +125,7 @@
                 <i class="bi bi-arrow-up-right manager-arrow"></i>
             </a>
 
-            <a asp-controller="Manager"
-               asp-action="PendingRequests"
-               class="manager-request-card">
+            <a asp-action="UndertimeRequests" class="manager-request-card">
                 <div class="manager-request-icon blue">
                     <i class="bi bi-stopwatch"></i>
                 </div>
@@ -128,6 +142,7 @@
     <!-- RECENT REQUESTS AND QUICK ACTIONS -->
     <section class="manager-bottom-grid">
 
+        <!-- RECENT REQUESTS -->
         <div class="manager-panel">
 
             <div class="manager-section-heading">
@@ -136,10 +151,7 @@
                     <p>Latest employee submissions</p>
                 </div>
 
-                <a asp-controller="Manager"
-                   asp-action="PendingRequests">
-                    View All
-                </a>
+                <a asp-action="PendingRequests">View All</a>
             </div>
 
             <div class="table-responsive">
@@ -154,19 +166,53 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td colspan="4" class="manager-empty">
-                                <i class="bi bi-inbox"></i>
-                                <strong>No requests yet</strong>
-                                <span>Employee submissions will appear here.</span>
-                            </td>
-                        </tr>
+                        @if (Model.RecentRequests != null && Model.RecentRequests.Any())
+                        {
+                            @foreach (var request in Model.RecentRequests)
+                            {
+                                var status = string.IsNullOrWhiteSpace(request.Status)
+                                    ? "Pending"
+                                    : request.Status;
+
+                                <tr>
+                                    <td>
+                                        <strong>@request.EmployeeName</strong>
+                                        <small class="d-block text-muted">
+                                            @request.Department
+                                        </small>
+                                    </td>
+
+                                    <td>@request.RequestType</td>
+
+                                    <td>
+                                        @request.DateSubmitted.ToString("MMM dd, yyyy")
+                                    </td>
+
+                                    <td>
+                                        <span class="manager-status @status.ToLowerInvariant()">
+                                            @status
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="manager-empty">
+                                    <i class="bi bi-inbox"></i>
+                                    <strong>No recent requests</strong>
+                                    <span>New employee submissions will appear here.</span>
+                                </td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
 
         </div>
 
+        <!-- QUICK ACTIONS -->
         <div class="manager-panel manager-quick-panel">
 
             <div class="manager-section-heading">
@@ -176,27 +222,21 @@
                 </div>
             </div>
 
-            <a asp-controller="Manager"
-               asp-action="EmployeeManagement"
-               class="manager-quick-link">
+            <a asp-action="EmployeeManagement" class="manager-quick-link">
                 <i class="bi bi-person-lines-fill"></i>
                 <span>Manage Employees</span>
                 <i class="bi bi-chevron-right"></i>
             </a>
 
-            <a asp-controller="Manager"
-               asp-action="PendingRequests"
-               class="manager-quick-link">
+            <a asp-action="PendingRequests" class="manager-quick-link">
                 <i class="bi bi-clipboard-check"></i>
                 <span>Review Requests</span>
                 <i class="bi bi-chevron-right"></i>
             </a>
 
-            <a asp-controller="Manager"
-               asp-action="Index"
-               class="manager-quick-link">
-                <i class="bi bi-grid"></i>
-                <span>Dashboard Overview</span>
+            <a asp-action="RequestHistory" class="manager-quick-link">
+                <i class="bi bi-clock-history"></i>
+                <span>Request History</span>
                 <i class="bi bi-chevron-right"></i>
             </a>
 
@@ -205,3 +245,46 @@
     </section>
 
 </div>
+
+<style>
+    .manager-welcome-panel .manager-welcome-content {
+        width: 100%;
+    }
+
+    .manager-welcome-panel .manager-welcome-heading {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .manager-welcome-panel .manager-welcome-heading h1 {
+        margin: 0;
+    }
+
+    .manager-welcome-panel .manager-welcome-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin: 0 0 0 auto;
+        gap: 8px;
+    }
+
+    .manager-welcome-panel .manager-welcome-content > p {
+        margin-top: 12px;
+    }
+
+    @@media (max-width: 600px) {
+        .manager-welcome-panel .manager-welcome-heading {
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .manager-welcome-panel .manager-welcome-button {
+            margin-left: 0;
+        }
+    }
+</style>

@@ -1,5 +1,222 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿
+@model List<WorkSync.Models.EmployeeViewModel>
+
 @{
+    ViewData["Title"] = "Employee Management";
+    ViewData["ActivePage"] = "Employees";
+    Layout = "~/Views/Shared/ManagerLayout.cshtml";
+
+    var totalEmployees = Model?.Count ?? 0;
+    var activeEmployees = Model?.Count(e =>
+        string.Equals(e.EmploymentStatus, "Active", StringComparison.OrdinalIgnoreCase)) ?? 0;
+    var inactiveEmployees = totalEmployees - activeEmployees;
+    var departmentCount = Model?
+        .Select(e => e.Department)
+        .Where(d => !string.IsNullOrWhiteSpace(d))
+        .Distinct()
+        .Count() ?? 0;
 }
+
+<div class="manager-dashboard employee-management-page">
+
+    <!-- PAGE HEADER -->
+    <section class="manager-welcome-panel employee-welcome-panel">
+        <div class="manager-welcome-content">
+            <span class="manager-welcome-label">
+                TEAM MANAGEMENT
+            </span>
+
+            <h1>Employee Management</h1>
+
+            <p>
+                View employee information, monitor employment status,
+                and keep track of department assignments.
+            </p>
+        </div>
+
+        <div class="employee-header-icon">
+            <i class="bi bi-people-fill"></i>
+        </div>
+    </section>
+
+
+    <!-- EMPLOYEE SUMMARY -->
+    <section class="employee-summary-grid">
+
+        <div class="employee-summary-card">
+            <div class="employee-summary-icon purple">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div>
+                <span>Total Employees</span>
+                <h3>@totalEmployees</h3>
+                <small>Registered in directory</small>
+            </div>
+        </div>
+
+        <div class="employee-summary-card">
+            <div class="employee-summary-icon green">
+                <i class="bi bi-person-check-fill"></i>
+            </div>
+            <div>
+                <span>Active Employees</span>
+                <h3>@activeEmployees</h3>
+                <small>Currently active</small>
+            </div>
+        </div>
+
+        <div class="employee-summary-card">
+            <div class="employee-summary-icon orange">
+                <i class="bi bi-person-dash-fill"></i>
+            </div>
+            <div>
+                <span>Inactive Employees</span>
+                <h3>@inactiveEmployees</h3>
+                <small>Not currently active</small>
+            </div>
+        </div>
+
+        <div class="employee-summary-card">
+            <div class="employee-summary-icon blue">
+                <i class="bi bi-diagram-3-fill"></i>
+            </div>
+            <div>
+                <span>Departments</span>
+                <h3>@departmentCount</h3>
+                <small>Departments represented</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- EMPLOYEE DIRECTORY -->
+    <section class="manager-panel employee-directory-panel">
+
+        <div class="employee-directory-header">
+            <div>
+                <span class="employee-section-label">
+                    EMPLOYEE RECORDS
+                </span>
+                <h4>Employee Directory</h4>
+                <p>
+                    Browse employee profiles and their assigned departments.
+                </p>
+            </div>
+
+            <div class="employee-directory-count">
+                <i class="bi bi-person-lines-fill"></i>
+                <span>@totalEmployees Employees</span>
+            </div>
+        </div>
+
+
+        <!-- EMPLOYEE TABLE -->
+        <div class="table-responsive employee-table-responsive">
+
+            <table class="table manager-table employee-directory-table">
+
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Email Address</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th class="employee-status-heading">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var employee in Model)
+                        {
+                            var initials = string.Join(
+                                "",
+                                (employee.FullName ?? "")
+                                    .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                    .Take(2)
+                                    .Select(part => part.Substring(0, 1))
+                            ).ToUpper();
+
+                            var statusClass = (employee.EmploymentStatus ?? "")
+                                .ToLower() == "active" ? "active" : "inactive";
+
+                            <tr>
+                                <td>
+                                    <div class="employee-name-cell">
+
+                                        <div class="employee-avatar">
+                                            @initials
+                                        </div>
+
+                                        <div class="employee-name-details">
+                                            <strong>@employee.FullName</strong>
+                                            <small>Employee #@employee.Id</small>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="employee-email">
+                                        <i class="bi bi-envelope"></i>
+                                        <span>@employee.Email</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="employee-department">
+                                        @employee.Department
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="employee-position">
+                                        @employee.Position
+                                    </span>
+                                </td>
+
+                                <td class="employee-status-cell">
+                                    <span class="employee-status-badge @statusClass">
+                                        <span class="employee-status-dot"></span>
+                                        @employee.EmploymentStatus
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="employee-empty-state">
+                                <div>
+                                    <i class="bi bi-people"></i>
+                                    <strong>No employees found</strong>
+                                    <span>Employee records will appear here.</span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="employee-directory-footer">
+            <span>
+                <i class="bi bi-info-circle"></i>
+                Showing @totalEmployees employee record(s)
+            </span>
+
+            <span>
+                WorkSync Employee Directory
+            </span>
+        </div>
+
+    </section>
+
+</div>

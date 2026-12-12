@@ -1,107 +1,198 @@
 ﻿
+@{
+    var managerName = User.Identity?.Name ?? "System Manager";
+
+    var nameParts = managerName.Split(
+        ' ',
+        StringSplitOptions.RemoveEmptyEntries
+    );
+
+    var firstName = nameParts.Length > 0 ? nameParts[0] : "Manager";
+
+    var initials = nameParts.Length >= 2
+        ? $"{nameParts[0][0]}{nameParts[^1][0]}".ToUpperInvariant()
+        : nameParts.Length == 1
+            ? nameParts[0][0].ToString().ToUpperInvariant()
+            : "M";
+
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>WorkSync | @ViewData["Title"]</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script>
+        (function () {
+            try {
+                const theme = localStorage.getItem("worksync-theme") || "dark";
+                document.documentElement.setAttribute("data-theme", theme);
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        })();
+    </script>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
-
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/manager-dashboard.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/employee.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/manager.css" asp-append-version="true" />
-
-    <script>
-        try {
-            const savedTheme = localStorage.getItem("worksync-theme") || "light";
-            document.documentElement.setAttribute("data-theme", savedTheme);
-        } catch (error) {
-            document.documentElement.setAttribute("data-theme", "light");
-        }
-    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
-
     <div class="employee-layout">
 
         <aside class="employee-sidebar">
+            <div class="employee-brand">
+                <div class="brand-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+                <span>WorkSync</span>
+            </div>
 
-            <a asp-controller="Manager"
-               asp-action="Index"
-               class="employee-brand">
-                <i class="bi bi-clock-history"></i>
-                Work<span>Sync</span>
-            </a>
+            <div class="sidebar-section">
+                <span class="sidebar-label">MAIN MENU</span>
 
-            <div class="sidebar-label">MANAGEMENT</div>
+                <a asp-controller="Manager"
+                   asp-action="Index"
+                   class="sidebar-link @(currentAction == "Index" ? "active" : "")">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard</span>
+                </a>
 
-            <a asp-controller="Manager"
-               asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Dashboard" ? "active" : "")">
-                <i class="bi bi-grid"></i>
-                Dashboard
-            </a>
+                <a asp-controller="Manager"
+                   asp-action="EmployeeManagement"
+                   class="sidebar-link @(currentAction == "EmployeeManagement" ? "active" : "")">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Employee Management</span>
+                </a>
 
-            <a asp-controller="Manager"
-               asp-action="EmployeeManagement"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Employees" ? "active" : "")">
-                <i class="bi bi-people"></i>
-                Employee Management
-            </a>
+                <a asp-controller="Manager"
+                   asp-action="PendingRequests"
+                   class="sidebar-link @(currentAction == "PendingRequests" || currentAction == "LeaveRequests" || currentAction == "OvertimeRequests" || currentAction == "UndertimeRequests" ? "active" : "")">
+                    <i class="bi bi-inbox-fill"></i>
+                    <span>Pending Requests</span>
+                </a>
 
-            <a asp-controller="Manager"
-               asp-action="PendingRequests"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Requests" ? "active" : "")">
-                <i class="bi bi-file-earmark-check"></i>
-                Pending Requests
-            </a>
+                <a asp-controller="Manager"
+                   asp-action="RequestHistory"
+                   class="sidebar-link @(currentAction == "RequestHistory" ? "active" : "")">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Request History</span>
+                </a>
+            </div>
 
-            <div class="sidebar-label">ACCOUNT</div>
+            <div class="sidebar-bottom">
+                <span class="sidebar-label">ACCOUNT</span>
 
-            <a asp-controller="Home"
-               asp-action="Index"
-               class="sidebar-link">
-                <i class="bi bi-house"></i>
-                Go to Homepage
-            </a>
-
+                <button type="button"
+                        class="sidebar-link logout-link"
+                        onclick="openLogoutModal()">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Log Out</span>
+                </button>
+            </div>
         </aside>
 
         <main class="employee-main">
 
-            <header class="employee-topbar">
+            <header class="manager-topbar">
+                <div class="manager-topbar-profile">
+                    <div class="manager-topbar-avatar">@initials</div>
 
-                <div>
-                    <div class="muted-text small">MANAGER WORKSPACE</div>
-                    <strong>@ViewData["Title"]</strong>
+                    <div class="manager-topbar-details">
+                        <h5>@managerName</h5>
+                        <span>System Manager</span>
+                    </div>
                 </div>
 
-                <button type="button" class="theme-button" id="themeToggle">
+                <button type="button"
+                        class="theme-button"
+                        id="themeToggle"
+                        aria-label="Switch theme">
                     <i class="bi bi-sun-fill" id="themeIcon"></i>
                     <span id="themeText">Light Mode</span>
                 </button>
-
             </header>
 
-            @RenderBody()
+            <div class="manager-page-content">
+                @RenderBody()
+            </div>
 
         </main>
-
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-modal-content">
 
+            <button type="button"
+                    class="logout-close"
+                    onclick="closeLogoutModal()">
+                &times;
+            </button>
+
+            <div class="logout-modal-icon">
+                <i class="bi bi-box-arrow-right"></i>
+            </div>
+
+            <h4>Log Out?</h4>
+            <p>Are you sure you want to log out of your WorkSync account?</p>
+
+            <div class="logout-modal-actions">
+                <button type="button"
+                        class="logout-cancel"
+                        onclick="closeLogoutModal()">
+                    Cancel
+                </button>
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="logout-confirm">
+                        Yes, Log Out
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/manager.js" asp-append-version="true"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        function openLogoutModal() {
+            document.getElementById("logoutModal").classList.add("show");
+        }
 
+        function closeLogoutModal() {
+            document.getElementById("logoutModal").classList.remove("show");
+        }
+
+        document.addEventListener("click", function (event) {
+            const modal = document.getElementById("logoutModal");
+            if (event.target === modal) {
+                closeLogoutModal();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeLogoutModal();
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

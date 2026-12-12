@@ -1,0 +1,171 @@
+﻿
+@model WorkSync.Models.RequestsPageViewModel
+
+@{
+    ViewData["Title"] = "Request History";
+    ViewData["ActivePage"] = "History";
+    Layout = "~/Views/Shared/ManagerLayout.cshtml";
+
+    var requestCount = Model.Requests?.Count ?? 0;
+}
+
+<div class="manager-dashboard request-history-page">
+
+    <!-- PAGE HEADER -->
+    <section class="manager-welcome-panel history-welcome-panel">
+        <div class="manager-welcome-content">
+            <span class="manager-welcome-label">RECORDS AND TRACKING</span>
+            <h1>Request History</h1>
+            <p>Review previously processed employee applications and their final status.</p>
+        </div>
+
+        <div class="history-header-icon">
+            <i class="bi bi-clock-history"></i>
+        </div>
+    </section>
+
+
+    <!-- HISTORY PANEL -->
+    <section class="manager-panel request-history-panel">
+
+        <div class="history-panel-header">
+            <div>
+                <span class="history-section-label">REQUEST RECORDS</span>
+                <h4>Processed Requests</h4>
+                <p>Approved and rejected employee applications.</p>
+            </div>
+
+            <div class="history-count">
+                <i class="bi bi-archive"></i>
+                <span>@requestCount Records</span>
+            </div>
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="table-responsive history-table-responsive">
+
+            <table class="table manager-table request-history-table">
+
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Request Type</th>
+                        <th>Date Submitted</th>
+                        <th>Request Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Requests != null && Model.Requests.Any())
+                    {
+                        @foreach (var request in Model.Requests)
+                        {
+                            var statusClass = (request.Status ?? "").ToLowerInvariant() == "approved"
+                                ? "history-approved"
+                                : "history-rejected";
+
+                            <tr>
+                                <td>
+                                    <div class="history-employee">
+                                        <div class="history-avatar">
+                                            @string.Join("", (request.EmployeeName ?? "")
+                                                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                                .Take(2)
+                                                .Select(name => name.Substring(0, 1))
+                                            ).ToUpper()
+                                        </div>
+
+                                        <div class="history-employee-info">
+                                            <strong>@request.EmployeeName</strong>
+                                            <small>@request.Department</small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="history-type">
+                                        @request.RequestType
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="history-date">
+                                        <i class="bi bi-calendar3"></i>
+                                        @request.DateSubmitted.ToString("MMM dd, yyyy")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="history-date">
+                                        <i class="bi bi-calendar-event"></i>
+                                        @request.StartDate.ToString("MMM dd")
+
+                                        @if (request.EndDate.Date != request.StartDate.Date)
+                                        {
+                                            <span>- @request.EndDate.ToString("MMM dd, yyyy")</span>
+                                        }
+                                        else
+                                        {
+                                            <span>, @request.StartDate.Year</span>
+                                        }
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="history-reason">
+                                        @request.Reason
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="history-status @statusClass">
+                                        @if (statusClass == "history-approved")
+                                        {
+                                            <i class="bi bi-check-circle-fill"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        }
+
+                                        @request.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="history-empty">
+                                <div class="history-empty-icon">
+                                    <i class="bi bi-archive"></i>
+                                </div>
+                                <strong>No processed requests yet</strong>
+                                <span>Approved and rejected applications will appear here.</span>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+
+        <div class="history-panel-footer">
+            <span>
+                <i class="bi bi-info-circle"></i>
+                Showing @requestCount processed request(s)
+            </span>
+
+            <span>WorkSync Records and Tracking</span>
+        </div>
+
+    </section>
+
+</div>
